@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Placeholder palette & type — to be finalised with the client together with the logo.
+ * Calm, low-stimulation by design: warm paper, deep teal for trust, clay as a single accent.
+ */
+@theme {
+  --color-paper: #f7f3ec;
+  --color-paper-deep: #efe7da;
+  --color-ink: #1d2427;
+  --color-ink-soft: #4b5558;
+  --color-line: #d8cfbf;
+  --color-teal: #1f5c58;
+  --color-teal-deep: #153f3c;
+  --color-teal-wash: #dde7e2;
+  --color-clay: #a5512b;
+  --color-clay-wash: #f1dfd2;
+
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-teal-wash); }
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow { @apply text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-clay; }
+  .btn-primary, .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-[0.9375rem] font-semibold transition-colors;
+  }
+  .btn-primary { @apply bg-teal text-paper hover:bg-teal-deep; }
+  .btn-outline { @apply border border-ink/70 text-ink hover:bg-ink hover:text-paper; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 font-semibold text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal; }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .field {
+    @apply w-full rounded-sm border border-line bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink-soft/60 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25;
+  }
 }

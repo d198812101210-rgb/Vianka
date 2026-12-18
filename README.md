@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Travel Kind Certified — website (Phase 1)
 
-## Getting Started
+Bilingual (English / Spanish) site for a neurodiversity-inclusion certification brand:
+directory of certified places, certification, first-responder training, courses (coming soon),
+journal/blog and about.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Cache Components) · Tailwind CSS 4 · Supabase (Postgres) · Vercel.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in Supabase keys (optional — the site renders without them)
+npm run dev                  # http://localhost:3000 → redirects to /en or /es
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase keys the directory and journal show their empty states and forms show an error.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free project at supabase.com.
+2. SQL Editor → paste `supabase/schema.sql` → Run.
+3. Copy the project URL and anon key into `.env.local` (and into Vercel → Project → Environment Variables).
 
-## Learn More
+The client manages content in **Table Editor** (spreadsheet view):
 
-To learn more about Next.js, take a look at the following resources:
+| Table       | What it holds                                  | Shows on the site when       |
+| ----------- | ---------------------------------------------- | ---------------------------- |
+| `venues`    | Certified places for the directory             | `published` is checked       |
+| `posts`     | Journal articles (EN + optional ES)            | `published` is checked       |
+| `inquiries` | Certification applications, training requests, course waitlist, contact messages | — (private) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Changes appear on the site within a few minutes (cached).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+src/
+  proxy.ts                     redirects / → /en or /es from the browser language
+  i18n/dictionaries/{en,es}.ts all site copy (Spanish is type-checked against English)
+  app/[lang]/                  pages: home, directory, certification, first-responders,
+                               courses, blog, blog/[slug], about
+  app/actions.ts               form submissions → Supabase `inquiries`
+  components/                  header, footer, seal (placeholder badge), forms, directory filters
+  lib/data.ts                  cached reads from Supabase
+supabase/schema.sql            tables + row-level security
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Placeholders to replace in Phase 2
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Brand name, logo and badge artwork (`components/brand-mark.tsx`, `components/seal.tsx`)
+- Colour palette (`app/globals.css` → `@theme`)
+- Founder story and course titles (dictionaries) — drafts for the client to approve
+- Custom domain (Vercel → Project → Domains)
