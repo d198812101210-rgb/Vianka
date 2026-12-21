@@ -297,7 +297,7 @@ const es: Dictionary = {
       "La certificación está pensada para ser accesible a negocios independientes. Compartiremos el precio para el primer grupo de lugares cuando postules.",
     formTitle: "Postular a la certificación",
     formLead: "Cuéntanos sobre tu lugar. Te responderemos con los siguientes pasos y el precio.",
-    photoAlt: "Una recepcionista da la bienvenida a una visitante.",
+    photoAlt: "La gerente de un hotel le muestra a un compañero los protectores auditivos amarillos de un kit sensorial.",
     ring: "TRAVEL KIND · INCLUSIÓN SENSORIAL · SELLO ·",
   },
   responders: {
@@ -334,7 +334,7 @@ const es: Dictionary = {
       "Cuéntanos qué idioma prefieren, dónde están y cuántas personas integran tu equipo para explorar opciones.",
     formTitle: "Solicitar capacitación para tu institución",
     formLead: "Cuéntanos sobre tu equipo y te contactaremos para planificar una sesión.",
-    photoAlt: "Un bombero escucha a una niña a su altura.",
+    photoAlt: "Una bombera escucha a un joven que lleva protectores auditivos verdes.",
   },
   courses: {
     eyebrow: "Formación",

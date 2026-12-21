@@ -26,7 +26,7 @@ export default async function CertificationPage() {
   return (
     <>
       <PageHeader
-        photo={{ src: "/images/hotel.webp", alt: c.photoAlt }}
+        photo={{ src: "/images/hotel-team.webp", alt: c.photoAlt }}
         eyebrow={c.eyebrow}
         title={c.title}
         lead={c.lead}

@@ -294,7 +294,7 @@ const en = {
       "Certification is designed to be affordable for independent businesses. Pricing for the first group of venues will be shared when you apply.",
     formTitle: "Apply for certification",
     formLead: "Tell us about your venue. We’ll reply with next steps and pricing.",
-    photoAlt: "A hotel receptionist welcomes a guest.",
+    photoAlt: "A hotel manager shows a colleague the yellow ear defenders in a sensory kit.",
     ring: "TRAVEL KIND · SENSORY INCLUSIVE · CERTIFIED ·",
   },
   responders: {
@@ -328,7 +328,7 @@ const en = {
       "Tell us your preferred language, location and team size so we can discuss options for your agency.",
     formTitle: "Request training for your agency",
     formLead: "Tell us about your team and we’ll get in touch to plan a session.",
-    photoAlt: "A firefighter listens to a child at eye level.",
+    photoAlt: "A firefighter listens to a young man wearing green ear defenders.",
   },
   courses: {
     eyebrow: "Education",

@@ -135,7 +135,7 @@ export default async function HomePage() {
         <div className="relative">
           <Image
             data-reveal
-            src="/images/hotel.webp"
+            src="/images/hotel-team.webp"
             width={1200}
             height={800}
             alt={t.certification.photoAlt}
@@ -206,7 +206,7 @@ export default async function HomePage() {
           </div>
           <Image
             data-reveal
-            src="/images/rescue.webp"
+            src="/images/responder-support.webp"
             alt={t.responders.photoAlt}
             width={1200}
             height={800}

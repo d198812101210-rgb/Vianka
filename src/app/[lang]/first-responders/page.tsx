@@ -23,7 +23,7 @@ export default async function FirstRespondersPage() {
   return (
     <>
       <PageHeader
-        photo={{ src: "/images/rescue.webp", alt: r.photoAlt }}
+        photo={{ src: "/images/responder-support.webp", alt: r.photoAlt }}
         eyebrow={r.eyebrow}
         title={r.title}
         lead={r.lead}
