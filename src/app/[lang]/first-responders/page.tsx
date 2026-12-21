@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { FormSection } from "@/components/form-section";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -7,7 +8,11 @@ import { formLabels } from "@/lib/form-labels";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
-  return { title: t.responders.title, description: t.responders.lead };
+  return {
+    alternates: alternates(await getLocale(), "/first-responders"),
+    title: t.responders.title,
+    description: t.responders.lead,
+  };
 }
 
 export default async function FirstRespondersPage() {
@@ -17,7 +22,12 @@ export default async function FirstRespondersPage() {
 
   return (
     <>
-      <PageHeader eyebrow={r.eyebrow} title={r.title} lead={r.lead}>
+      <PageHeader
+        photo={{ src: "/images/rescue.webp", alt: r.photoAlt }}
+        eyebrow={r.eyebrow}
+        title={r.title}
+        lead={r.lead}
+      >
         <a href="#request" className="btn-primary mt-8">
           {r.formTitle}
         </a>
@@ -58,7 +68,12 @@ export default async function FirstRespondersPage() {
       </section>
 
       <FormSection id="request" title={r.formTitle} lead={r.formLead}>
-        <InquiryForm type="training" locale={locale} labels={formLabels(t)} submitLabel={t.form.submitRequest} />
+        <InquiryForm
+          type="training"
+          locale={locale}
+          labels={formLabels(t)}
+          submitLabel={t.form.submitRequest}
+        />
       </FormSection>
     </>
   );

@@ -1,3 +1,4 @@
+import { alternates, siteUrl } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { Public_Sans, Source_Serif_4 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,7 +7,12 @@ import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import "../globals.css";
 
-const display = Source_Serif_4({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const display = Source_Serif_4({
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 const text = Public_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 export function generateStaticParams() {
@@ -19,8 +25,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t.meta.title, template: `%s · ${t.brand.name} ${t.brand.suffix}` },
     description: t.meta.description,
-    alternates: { languages: { en: "/en", es: "/es" } },
-    openGraph: { locale: locale === "es" ? "es_419" : "en_US", type: "website" },
+    metadataBase: siteUrl,
+    alternates: alternates(locale),
+    openGraph: {
+      locale: locale === "es" ? "es_419" : "en_US",
+      type: "website",
+      images: ["/images/coast.webp"],
+    },
   };
 }
 

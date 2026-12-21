@@ -16,7 +16,7 @@ export function FormSection({
           <h2 className="text-3xl sm:text-4xl">{title}</h2>
           <p className="mt-4 text-ink-soft">{lead}</p>
         </div>
-        <div className="border border-line bg-paper p-6 sm:p-8">{children}</div>
+        <div className="min-w-0 rounded-3xl border border-line bg-paper p-5 sm:p-8">{children}</div>
       </div>
     </section>
   );

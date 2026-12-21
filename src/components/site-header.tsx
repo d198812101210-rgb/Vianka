@@ -19,19 +19,15 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="relative border-b border-line bg-paper">
-      <div className="container-page flex h-[72px] items-center justify-between gap-6">
+    <header className="relative z-30 bg-paper">
+      <div className="container-page flex h-[72px] items-center justify-between gap-2 sm:h-[86px] sm:gap-5">
         <BrandMark href={p("")} name={t.brand.name} suffix={t.brand.suffix} />
         <MainNav
           items={items}
           cta={{ href: p("/certification#apply"), label: t.nav.getCertified }}
           menuLabel={t.nav.menu}
           languageSwitch={
-            <LanguageSwitch
-              target={locale === "en" ? "es" : "en"}
-              label={t.nav.switchLabel}
-              ariaLabel={t.nav.switchLang}
-            />
+            <LanguageSwitch target={locale === "en" ? "es" : "en"} ariaLabel={t.nav.switchLang} />
           }
         />
       </div>

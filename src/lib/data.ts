@@ -8,30 +8,26 @@ const VENUE_COLUMNS =
 const POST_COLUMNS =
   "id, slug, title_en, title_es, excerpt_en, excerpt_es, body_en, body_es, cover_url, published_at";
 
-export async function getVenues(): Promise<Venue[]> {
+export async function getVenues(): Promise<Venue[] | null> {
   "use cache";
   cacheLife("minutes");
   cacheTag("venues");
   const db = getSupabase();
-  if (!db) return [];
-  const { data, error } = await db
-    .from("venues")
-    .select(VENUE_COLUMNS)
-    .eq("published", true)
-    .order("name");
+  if (!db) return null;
+  const { data, error } = await db.from("venues").select(VENUE_COLUMNS).eq("published", true).order("name");
   if (error) {
     console.error("getVenues", error.message);
-    return [];
+    return null;
   }
   return data as Venue[];
 }
 
-export async function getPosts(limit?: number): Promise<Post[]> {
+export async function getPosts(limit?: number): Promise<Post[] | null> {
   "use cache";
   cacheLife("minutes");
   cacheTag("posts");
   const db = getSupabase();
-  if (!db) return [];
+  if (!db) return null;
   let query = db
     .from("posts")
     .select(POST_COLUMNS)
@@ -41,17 +37,17 @@ export async function getPosts(limit?: number): Promise<Post[]> {
   const { data, error } = await query;
   if (error) {
     console.error("getPosts", error.message);
-    return [];
+    return null;
   }
   return data as Post[];
 }
 
-export async function getPost(slug: string): Promise<Post | null> {
+export async function getPost(slug: string): Promise<Post | null | undefined> {
   "use cache";
   cacheLife("minutes");
   cacheTag("posts");
   const db = getSupabase();
-  if (!db) return null;
+  if (!db) return undefined;
   const { data, error } = await db
     .from("posts")
     .select(POST_COLUMNS)
@@ -60,7 +56,7 @@ export async function getPost(slug: string): Promise<Post | null> {
     .maybeSingle();
   if (error) {
     console.error("getPost", error.message);
-    return null;
+    return undefined;
   }
   return data as Post | null;
 }

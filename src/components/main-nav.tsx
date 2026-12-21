@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Icon } from "./icons";
 
 type NavItem = { href: string; label: string };
 
@@ -18,77 +19,61 @@ export function MainNav({
   languageSwitch: React.ReactNode;
 }) {
   const pathname = usePathname();
-  // The menu remembers the path it was opened on, so it closes itself after navigating.
-  const [openedOn, setOpenedOn] = useState<string | null>(null);
-  const open = openedOn === pathname;
-
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <>
-      <nav aria-label="Main" className="hidden lg:block">
-        <ul className="flex items-center gap-7 text-[0.9375rem]">
+    <nav
+      aria-label={menuLabel}
+      className="flex items-center gap-3 min-[1240px]:flex-1"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <div className="min-[1240px]:hidden">{languageSwitch}</div>
+      <button
+        ref={toggle}
+        type="button"
+        aria-label={menuLabel}
+        aria-expanded={open}
+        aria-controls="site-menu"
+        className="grid size-10 place-items-center rounded-full bg-teal text-white min-[1240px]:hidden"
+        onClick={() => setOpen(!open)}
+      >
+        <Icon name={open ? "close" : "menu"} />
+      </button>
+      <div id="site-menu" className={`site-menu ${open ? "flex" : "hidden"} min-[1240px]:flex`}>
+        <ul className="flex flex-col min-[1240px]:mx-auto min-[1240px]:flex-row min-[1240px]:gap-[clamp(1rem,2vw,2.2rem)]">
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className="text-ink-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-clay aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+                onClick={() => setOpen(false)}
+                aria-current={
+                  pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined
+                }
+                className="block border-b border-line py-3 font-medium hover:text-teal aria-[current=page]:text-teal aria-[current=page]:underline aria-[current=page]:underline-offset-8 min-[1240px]:border-0 min-[1240px]:text-[.94rem]"
               >
                 {item.label}
               </Link>
             </li>
           ))}
         </ul>
-      </nav>
-
-      <div className="hidden items-center gap-5 lg:flex">
-        {languageSwitch}
-        <Link href={cta.href} className="btn-primary py-2.5">
-          {cta.label}
+        <div className="hidden min-[1240px]:block">{languageSwitch}</div>
+        <Link
+          href={cta.href}
+          className="btn-primary shrink-0 whitespace-nowrap py-3"
+          onClick={() => setOpen(false)}
+        >
+          {cta.label} <Icon name="arrow" size={18} />
         </Link>
       </div>
-
-      <button
-        type="button"
-        className="inline-flex items-center gap-2 rounded-sm border border-line px-3 py-2 text-sm font-semibold lg:hidden"
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-        onClick={() => setOpenedOn(open ? null : pathname)}
-      >
-        <span aria-hidden className="flex w-4 flex-col gap-[3px]">
-          <span className="h-[2px] bg-ink" />
-          <span className="h-[2px] bg-ink" />
-          <span className="h-[2px] bg-ink" />
-        </span>
-        {menuLabel}
-      </button>
-
-      {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full z-20 border-b border-line bg-paper lg:hidden">
-          <nav aria-label="Main" className="container-page py-4">
-            <ul className="divide-y divide-line">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className="block py-3 text-lg aria-[current=page]:font-semibold"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="flex items-center justify-between gap-4 pt-4">
-              {languageSwitch}
-              <Link href={cta.href} className="btn-primary">
-                {cta.label}
-              </Link>
-            </div>
-          </nav>
-        </div>
-      )}
-    </>
+    </nav>
   );
 }

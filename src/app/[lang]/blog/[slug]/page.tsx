@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ const PLACEHOLDER = "__no-posts__";
 
 export async function generateStaticParams() {
   const posts = await getPosts();
-  return posts.length ? posts.map((post) => ({ slug: post.slug })) : [{ slug: PLACEHOLDER }];
+  return posts?.length ? posts.map((post) => ({ slug: post.slug })) : [{ slug: PLACEHOLDER }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
@@ -21,7 +22,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   const post = await getPost(slug);
   if (!post) return {};
   const { title, excerpt } = localizedPost(post, await getLocale());
-  return { title, description: excerpt ?? undefined };
+  return {
+    alternates: alternates(await getLocale(), `/blog/${encodeURIComponent(slug)}`),
+    title,
+    description: excerpt ?? undefined,
+  };
 }
 
 export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
@@ -37,6 +42,12 @@ async function PostContent({ params }: Pick<PageProps<"/[lang]/blog/[slug]">, "p
   const locale = await getLocale();
   const t = await getDictionary();
   const post = await getPost(slug);
+  if (post === undefined)
+    return (
+      <p className="container-page py-20" role="alert">
+        {t.blog.unavailable}
+      </p>
+    );
   if (!post) notFound();
   const { title, body } = localizedPost(post, locale);
 

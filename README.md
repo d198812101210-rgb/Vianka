@@ -14,7 +14,7 @@ cp .env.example .env.local   # fill in Supabase keys (optional — the site rend
 npm run dev                  # http://localhost:3000 → redirects to /en or /es
 ```
 
-Without Supabase keys the directory and journal show their empty states and forms show an error.
+Without Supabase keys the directory and journal report unavailable data and forms show an error. When connected tables are empty, visitors can try fictional directory examples and read a short travel guide. Both disappear when records are published in the corresponding table.
 
 ## Database (Supabase)
 
@@ -30,7 +30,18 @@ The client manages content in **Table Editor** (spreadsheet view):
 | `posts`     | Journal articles (EN + optional ES)            | `published` is checked       |
 | `inquiries` | Certification applications, training requests, course waitlist, contact messages | — (private) |
 
-Changes appear on the site within a few minutes (cached).
+Changes appear on the site within a few minutes (cached). The examples in the directory are local to the preview and never enter the database.
+
+## Content handoff
+
+1. In **venues**, add a row with a short unique slug such as `hotel-example`, a name, category, city and country code. Use the values listed in `supabase/schema.sql`. Include only verified supports in `features`. Enter a full website URL including https, a certification date and both summaries. Leave `published` unchecked while reviewing the entry.
+2. In **posts**, add a unique lowercase slug using letters, numbers and hyphens. Enter the English and Spanish title, excerpt and body. Blank lines separate paragraphs. Start a subheading with `## ` and follow it with a blank line. Spanish pages fall back to English for missing fields. Use an optional public image URL for the cover.
+3. Check `published` to make the row public. Uncheck it to remove the entry. The publication date sets the article order and does not schedule future release.
+4. In **inquiries**, filter by `type` to review applications, training requests, waitlist signups and contact messages. Follow up manually in the language indicated by `locale`. No emails are sent automatically.
+
+## Release checks
+
+Run `npm run lint` and `npm run build`. Set `SITE_URL` to the canonical production origin if the project moves from https://vianka.vercel.app. Verify both language versions on the preview and review the draft founder story, badge, training details, kit examples and course titles before publishing. See [image notes](docs/imagery.md) for asset provenance.
 
 ## Structure
 

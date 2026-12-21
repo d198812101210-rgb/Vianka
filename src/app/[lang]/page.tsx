@@ -1,9 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
+import { FlightPath, Icon } from "@/components/icons";
 import { Seal } from "@/components/seal";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getPosts } from "@/lib/data";
 import { localePath } from "@/lib/paths";
 import { PostList } from "@/components/post-list";
+
+const audiences = {
+  families: { path: "/directory", icon: "families" },
+  business: { path: "/certification", icon: "business" },
+  responders: { path: "/first-responders", icon: "responders" },
+} as const;
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -12,158 +20,177 @@ export default async function HomePage() {
   const p = (path: string) => localePath(locale, path);
   const posts = await getPosts(3);
 
-  const audienceLinks: Record<string, string> = {
-    families: p("/directory"),
-    business: p("/certification"),
-    responders: p("/first-responders"),
-  };
-
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-line">
-        <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.35fr_1fr]">
-          <div>
-            <p className="eyebrow">{h.eyebrow}</p>
-            <h1 className="mt-4 text-[2.5rem] leading-[1.08] sm:text-6xl">{h.title}</h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">{h.lead}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+      <section className="hero">
+        <div className="hero-photo">
+          <Image src="/images/coast.webp" fill preload unoptimized alt={h.photoAlt} />
+        </div>
+        <div className="container-page relative">
+          <FlightPath />
+          <div className="hero-copy">
+            <p className="eyebrow flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#e49b39]" />
+              {h.eyebrow}
+            </p>
+            <h1>
+              {h.title}{" "}
+              <em>
+                {h.accent}
+                <svg aria-hidden="true" viewBox="0 0 310 20" preserveAspectRatio="none">
+                  <path d="M1 17C48 1 199-6 308 13Q313 17 300 16C173 6 79 11 8 20Z" fill="#efb34f" />
+                </svg>
+              </em>
+            </h1>
+            <p className="hero-lead">{h.lead}</p>
+            <div className="flex flex-wrap gap-3">
               <Link href={p("/directory")} className="btn-primary">
+                <Icon name="pin" />
                 {h.ctaFind}
               </Link>
-              <Link href={p("/certification")} className="btn-outline">
-                {h.ctaCertify}
-              </Link>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink-soft">
-              {h.conditions.map((c) => (
-                <li key={c} className="flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-clay" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div aria-hidden className="absolute inset-6 -z-10 translate-x-5 translate-y-5 bg-clay-wash" />
-            <div className="border border-line bg-paper p-8 sm:p-10">
-              <Seal id="hero" ringText="TRAVEL KIND · SENSORY INCLUSIVE · CERTIFIED ·" className="mx-auto w-full max-w-[260px]" title={`${t.brand.name} ${t.brand.suffix}`} />
+              <a href="#programs" className="btn-outline">
+                {h.explore}
+                <Icon name="down" size={18} />
+              </a>
             </div>
           </div>
         </div>
+        <svg className="hero-wave" aria-hidden="true" viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path fill="var(--color-paper)" d="M0 30C360 103 805 -18 1090 7Q1335 22 1440 49V70H0Z" />
+        </svg>
       </section>
 
-      {/* Audiences */}
-      <section className="border-b border-line">
-        <div className="container-page py-16 sm:py-20">
-          <h2 className="max-w-2xl text-3xl sm:text-4xl">{h.audiencesTitle}</h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {h.audiences.map((a, i) => (
-              <li key={a.key} className="flex flex-col border-t-2 border-ink pt-5">
-                <span className="font-serif text-sm text-clay">0{i + 1}</span>
-                <h3 className="mt-2 text-2xl">{a.title}</h3>
-                <p className="mt-3 flex-1 text-ink-soft">{a.body}</p>
-                <Link href={audienceLinks[a.key]} className="link-arrow mt-5">
-                  {a.link} <span aria-hidden>→</span>
-                </Link>
+      <section
+        id="programs"
+        aria-label={h.explore}
+        className="container-page scroll-mt-6 pt-6 pb-16 sm:pb-24"
+      >
+        <div className="grid gap-5 md:grid-cols-3">
+          {h.audiences.map((a) => {
+            const item = audiences[a.key as keyof typeof audiences];
+            return (
+              <Link href={p(item.path)} key={a.key} className={`audience ${a.key}`}>
+                <span className="audience-icon">
+                  <Icon name={item.icon} size={29} />
+                </span>
+                <div>
+                  <h2>{a.title}</h2>
+                  <p>{a.body}</p>
+                  <span className="inline-flex items-center gap-2 text-[.94rem] font-semibold">
+                    {a.link} <Icon name="arrow" size={18} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="container-page grid items-center gap-9 pb-16 md:grid-cols-2 md:gap-16 sm:pb-24">
+        <div className="relative">
+          <Image
+            src="/images/hotel.webp"
+            width={1200}
+            height={800}
+            alt={t.certification.photoAlt}
+            className="aspect-[1.4] rounded-3xl object-cover"
+            sizes="(min-width:768px) 46vw, 100vw"
+          />
+          <Seal
+            id="home"
+            ringText={t.certification.ring}
+            className="absolute -bottom-5 right-4 w-[28%] rounded-full bg-paper p-1"
+          />
+        </div>
+        <div>
+          <p className="eyebrow">{t.certification.eyebrow}</p>
+          <h2 className="section-title">{h.processTitle}</h2>
+          <ol className="my-7 grid gap-4">
+            {h.process.map((step, index) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-teal-wash text-sm font-bold text-teal-deep">
+                  {index + 1}
+                </span>
+                <p className="text-ink-soft">
+                  <strong className="text-ink">{step.title}</strong> {step.body}
+                </p>
               </li>
             ))}
           </ol>
+          <Link href={p("/certification")} className="btn-primary">
+            {h.processCta}
+            <Icon name="arrow" />
+          </Link>
         </div>
       </section>
 
-      {/* Founder story */}
-      <section className="border-b border-line bg-teal text-paper">
-        <div className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr]">
+      <section className="bg-teal-wash">
+        <div className="container-page grid items-center gap-9 py-16 md:grid-cols-2 md:gap-16 sm:py-24">
           <div>
-            <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-clay-wash">{h.storyEyebrow}</p>
-            <h2 className="mt-4 text-3xl sm:text-[2.6rem]">{h.storyTitle}</h2>
+            <p className="eyebrow">{h.respondersEyebrow}</p>
+            <h2 className="section-title">{h.respondersTitle}</h2>
+            <p className="mt-5 text-lg text-ink-soft">{h.respondersBody}</p>
+            <Link href={p("/first-responders")} className="btn-primary mt-7">
+              {h.respondersCta}
+              <Icon name="arrow" />
+            </Link>
           </div>
-          <div className="space-y-5 text-lg text-paper/90">
+          <Image
+            src="/images/rescue.webp"
+            alt={t.responders.photoAlt}
+            width={1200}
+            height={800}
+            className="rounded-3xl"
+            sizes="(min-width:768px) 46vw, 100vw"
+          />
+        </div>
+      </section>
+
+      <section className="bg-teal-deep text-paper">
+        <div className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <p className="eyebrow text-[#ffcd80]">{h.storyEyebrow}</p>
+            <h2 className="section-title">{h.storyTitle}</h2>
+          </div>
+          <div className="space-y-5 text-lg text-paper/95">
             {h.story.map((para) => (
               <p key={para}>{para}</p>
             ))}
-            <p className="pt-2 font-serif italic text-paper">— {h.storySignature}</p>
-            <Link href={p("/about")} className="inline-block pt-2 font-semibold text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
-              {h.storyLink} <span aria-hidden>→</span>
+            <p className="font-serif text-xl italic">— {h.storySignature}</p>
+            <Link
+              href={p("/about")}
+              className="inline-flex items-center gap-2 font-semibold underline underline-offset-4"
+            >
+              {h.storyLink}
+              <Icon name="arrow" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Certification process */}
-      <section className="border-b border-line">
-        <div className="container-page py-16 sm:py-20">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <h2 className="text-3xl sm:text-4xl">{h.processTitle}</h2>
-            <Link href={p("/certification#apply")} className="btn-outline self-start sm:self-auto">
-              {h.processCta}
-            </Link>
-          </div>
-          <ol className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {h.process.map((step, i) => (
-              <li key={step.title} className="bg-paper p-6">
-                <span className="font-serif text-4xl text-teal">{i + 1}</span>
-                <h3 className="mt-4 text-xl">{step.title}</h3>
-                <p className="mt-2 text-[0.9375rem] text-ink-soft">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="container-page grid gap-10 py-16 md:grid-cols-2 md:gap-20 sm:py-24">
+        <div>
+          <p className="eyebrow">{t.courses.soon}</p>
+          <h2 className="section-title">{h.coursesTitle}</h2>
+          <p className="mt-4 text-ink-soft">{h.coursesBody}</p>
+          <Link href={p("/courses")} className="link-arrow mt-5">
+            {h.coursesCta}
+            <Icon name="arrow" />
+          </Link>
         </div>
-      </section>
-
-      {/* Directory + Courses */}
-      <section className="border-b border-line">
-        <div className="container-page grid md:grid-cols-2 md:divide-x md:divide-line">
-          <div className="py-16 md:pr-12">
-            <p className="eyebrow">{t.nav.directory}</p>
-            <h2 className="mt-3 text-3xl">{h.directoryTitle}</h2>
-            <p className="mt-4 text-ink-soft">{h.directoryBody}</p>
-            <Link href={p("/directory")} className="link-arrow mt-6">
-              {h.directoryCta} <span aria-hidden>→</span>
-            </Link>
-          </div>
-          <div className="border-t border-line py-16 md:border-t-0 md:pl-12">
-            <p className="eyebrow">{t.courses.soon}</p>
-            <h2 className="mt-3 text-3xl">{h.coursesTitle}</h2>
-            <p className="mt-4 text-ink-soft">{h.coursesBody}</p>
-            <Link href={p("/courses")} className="link-arrow mt-6">
-              {h.coursesCta} <span aria-hidden>→</span>
-            </Link>
-          </div>
+        <div>
+          <p className="eyebrow">{t.nav.blog}</p>
+          <h2 className="section-title">{h.journalTitle}</h2>
+          <p className="mt-4 text-ink-soft">{t.blog.lead}</p>
+          <Link href={p("/blog")} className="link-arrow mt-5">
+            {h.journalAll}
+            <Icon name="arrow" />
+          </Link>
         </div>
+        {posts?.length ? (
+          <PostList posts={posts} locale={locale} readLabel={t.blog.read} className="md:col-span-2" />
+        ) : null}
       </section>
-
-      {/* First responders */}
-      <section className="border-b border-line bg-paper-deep">
-        <div className="container-page grid gap-8 py-16 sm:py-20 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <p className="eyebrow">{h.respondersEyebrow}</p>
-            <h2 className="mt-3 text-3xl sm:text-4xl">{h.respondersTitle}</h2>
-          </div>
-          <div>
-            <p className="text-lg text-ink-soft">{h.respondersBody}</p>
-            <Link href={p("/first-responders#request")} className="btn-primary mt-7">
-              {h.respondersCta}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Journal */}
-      {posts.length > 0 && (
-        <section>
-          <div className="container-page py-16 sm:py-20">
-            <div className="flex items-end justify-between gap-6">
-              <h2 className="text-3xl sm:text-4xl">{h.journalTitle}</h2>
-              <Link href={p("/blog")} className="link-arrow">
-                {h.journalAll} <span aria-hidden>→</span>
-              </Link>
-            </div>
-            <PostList posts={posts} locale={locale} readLabel={t.blog.read} className="mt-10" />
-          </div>
-        </section>
-      )}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { FormSection } from "@/components/form-section";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -6,7 +7,11 @@ import { formLabels } from "@/lib/form-labels";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
-  return { title: t.about.eyebrow, description: t.about.missionBody };
+  return {
+    alternates: alternates(await getLocale(), "/about"),
+    title: t.about.eyebrow,
+    description: t.about.missionBody,
+  };
 }
 
 export default async function AboutPage() {
@@ -24,7 +29,10 @@ export default async function AboutPage() {
           </header>
           <div className="space-y-6 text-lg sm:text-xl">
             {a.story.map((para, i) => (
-              <p key={para} className={i === 0 ? "font-serif text-2xl leading-snug sm:text-[1.75rem]" : "text-ink-soft"}>
+              <p
+                key={para}
+                className={i === 0 ? "font-serif text-2xl leading-snug sm:text-[1.75rem]" : "text-ink-soft"}
+              >
                 {para}
               </p>
             ))}
@@ -35,7 +43,9 @@ export default async function AboutPage() {
 
       <section className="bg-teal text-paper">
         <div className="container-page py-16 sm:py-20">
-          <h2 className="text-[0.8125rem] font-sans font-semibold uppercase tracking-[0.14em] text-clay-wash">{a.missionTitle}</h2>
+          <h2 className="text-[0.8125rem] font-sans font-semibold uppercase tracking-[0.14em] text-clay-wash">
+            {a.missionTitle}
+          </h2>
           <p className="mt-5 max-w-4xl font-serif text-3xl leading-snug sm:text-4xl">{a.missionBody}</p>
         </div>
       </section>

@@ -53,8 +53,11 @@ export function InquiryForm({
 
   if (state.status === "success") {
     return (
-      <p role="status" className="rounded-sm border border-teal/30 bg-teal-wash px-5 py-4 font-semibold text-teal-deep">
-        {t.success}
+      <p
+        role="status"
+        className="rounded-sm border border-teal/30 bg-teal-wash px-5 py-4 font-semibold text-teal-deep"
+      >
+        {type === "course_waitlist" ? t.waitlistThanks : t.success}
       </p>
     );
   }
@@ -69,7 +72,11 @@ export function InquiryForm({
       : null;
 
   return (
-    <form action={formAction} className="relative grid gap-5 sm:grid-cols-2">
+    <form
+      action={formAction}
+      onReset={(event) => event.preventDefault()}
+      className="relative grid grid-cols-1 gap-5 sm:grid-cols-2"
+    >
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="locale" value={locale} />
       <div aria-hidden className="absolute -left-[9999px]">
@@ -116,7 +123,7 @@ export function InquiryForm({
           return (
             <div key={field} className="sm:col-span-2">
               {label}
-              <textarea id={id} name={name} required={required} rows={5} className="field" />
+              <textarea id={id} name={name} required={required} maxLength={2000} rows={5} className="field" />
             </div>
           );
         }
@@ -128,6 +135,7 @@ export function InquiryForm({
               id={id}
               name={name}
               type={field === "email" ? "email" : "text"}
+              maxLength={field === "email" ? 320 : 200}
               autoComplete={field === "email" ? "email" : field === "name" ? "name" : "organization"}
               required={required}
               className="field"

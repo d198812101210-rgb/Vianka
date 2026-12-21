@@ -37,13 +37,12 @@ export function Seal({ id, ringText, className, title }: SealProps) {
           {ringText}
         </textPath>
       </text>
-      {/* Simple mark: an adult and a child under one roof — stands in for the future logo. */}
-      <g fill="none" stroke="var(--color-paper)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M66 96 L100 68 L134 96" />
-        <circle cx="89" cy="99" r="7.5" fill="var(--color-paper)" stroke="none" />
-        <path d="M75 134 C75 114 103 114 103 134" />
-        <circle cx="115" cy="111" r="5.5" fill="var(--color-clay-wash)" stroke="var(--color-clay-wash)" />
-        <path d="M106 134 C106 121 124 121 124 134" stroke="var(--color-clay-wash)" />
+      <g transform="translate(48 48) scale(1.92)">
+        <g fill="none" stroke="var(--color-paper)" strokeLinecap="round" strokeWidth="3.3">
+          <path d="M27 48C19 42 3 32 3 20 3 8 17 4 27 15 37 4 51 8 51 20c0 12-16 22-24 28Z" />
+          <path d="M6 28Q15 23 27 28T48 28M13 36Q20 32 28 36T41 36" />
+        </g>
+        <path d="M18 23a9 9 0 0 1 18 2q-4 1-9-1.5T18 23" fill="#ffcd80" />
       </g>
     </svg>
   );
