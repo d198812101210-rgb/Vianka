@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 import { submitInquiry, type InquiryState } from "@/app/actions";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { formLabels } from "@/lib/form-labels";
 import type { Locale } from "@/i18n/config";
 import { countries, venueCategories, type InquiryType } from "@/lib/types";
 
@@ -45,7 +46,7 @@ export function InquiryForm({
 }: {
   type: InquiryType;
   locale: Locale;
-  labels: Pick<Dictionary, "form" | "categories" | "countries">;
+  labels: ReturnType<typeof formLabels>;
   submitLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(submitInquiry, initialState);
@@ -123,7 +124,20 @@ export function InquiryForm({
           return (
             <div key={field} className="sm:col-span-2">
               {label}
-              <textarea id={id} name={name} required={required} maxLength={2000} rows={5} className="field" />
+              <Suspense
+                fallback={
+                  <textarea
+                    id={id}
+                    name="message"
+                    required={required}
+                    maxLength={2000}
+                    rows={5}
+                    className="field"
+                  />
+                }
+              >
+                <InquiryMessage id={id} type={type} required={required} messages={labels.messages} />
+              </Suspense>
             </div>
           );
         }
@@ -155,5 +169,32 @@ export function InquiryForm({
         )}
       </div>
     </form>
+  );
+}
+
+function InquiryMessage({
+  id,
+  type,
+  required,
+  messages,
+}: {
+  id: string;
+  type: InquiryType;
+  required: boolean;
+  messages: ReturnType<typeof formLabels>["messages"];
+}) {
+  const plan = useSearchParams().get("plan");
+  const text = messages.find((message) => message.id === plan && message.type === type)?.text ?? "";
+  return (
+    <textarea
+      key={text}
+      id={id}
+      name="message"
+      required={required}
+      maxLength={2000}
+      rows={5}
+      className="field"
+      defaultValue={text}
+    />
   );
 }

@@ -8,13 +8,15 @@ const VENUE_COLUMNS =
 const POST_COLUMNS =
   "id, slug, title_en, title_es, excerpt_en, excerpt_es, body_en, body_es, cover_url, published_at";
 
-export async function getVenues(): Promise<Venue[] | null> {
+export async function getVenues(limit?: number): Promise<Venue[] | null> {
   "use cache";
   cacheLife("minutes");
   cacheTag("venues");
   const db = getSupabase();
   if (!db) return null;
-  const { data, error } = await db.from("venues").select(VENUE_COLUMNS).eq("published", true).order("name");
+  let query = db.from("venues").select(VENUE_COLUMNS).eq("published", true).order("name");
+  if (limit) query = query.limit(limit);
+  const { data, error } = await query;
   if (error) {
     console.error("getVenues", error.message);
     return null;

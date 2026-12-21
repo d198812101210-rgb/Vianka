@@ -1,3 +1,4 @@
+import { showExamples } from "@/lib/preview";
 import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { DirectoryBrowser } from "@/components/directory-browser";
@@ -29,6 +30,7 @@ export default async function DirectoryPage() {
         ) : (
           <DirectoryBrowser
             venues={venues}
+            showExamples={showExamples}
             locale={locale}
             applyHref={localePath(locale, "/certification#apply")}
             labels={{

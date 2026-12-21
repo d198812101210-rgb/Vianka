@@ -1,6 +1,6 @@
 import type { Venue } from "./types";
 
-// Only used in the opt-in preview. These rows never reach Supabase.
+// Shown while the directory is empty and examples are enabled. These rows never reach Supabase.
 const example = { certified_on: null, website: null };
 export const sampleVenues: Venue[] = [
   {

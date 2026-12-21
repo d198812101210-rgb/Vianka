@@ -15,3 +15,19 @@ Landscape 3:2 editorial photograph. A welcoming Latina hotel receptionist with t
 ## `public/images/rescue.webp`
 
 Landscape 3:2 editorial photograph. A friendly handsome Latino firefighter with short dark hair wearing navy firefighter turnout coat with yellow reflective stripes, no helmet, crouched to eye level listening attentively to a little girl in a coral sweater seen in three quarter back view in the foreground. Center the subjects. Peaceful outdoors at a sunny fire station open house, a red firetruck out of focus behind, no emergency. Golden late afternoon light, natural skin texture, candid empathetic portrait, premium travel magazine 50mm film. No text, logos, graphics.
+
+## `public/images/stay.webp`
+
+Landscape 3:2 photograph for a sensory-inclusive travel website. Airy boutique hotel room with a large white linen bed, soft sage throw, warm wood headboard, woven lamp, pale cream walls, tall windows overlooking the hazy green Andean hills of Bogotá. Frame the bed at a slight diagonal with soft natural daylight. Inviting and peaceful. Premium editorial travel photography, sophisticated natural color grading, tactile detail, warm natural light, 35mm, realistic. No people, no readable words, no signs, logos, graphics, or text.
+
+## `public/images/cafe.webp`
+
+Landscape 3:2 photograph for a sensory-inclusive travel website. A leafy café courtyard in Mérida Mexico. Terracotta arch over a shaded patio, wooden tables and woven bistro chairs, banana plants, hand painted tiles, peach plaster walls, sunlit tables, soft dappled shadows. Quiet and inviting. Premium editorial travel photography, sophisticated natural color grading, tactile detail, warm natural light, 35mm, realistic. No people, no readable words, no signs, logos, graphics, or text.
+
+## `public/images/museum.webp`
+
+Landscape 3:2 photograph for a sensory-inclusive travel website. Contemporary interactive children's science museum in Panama City. A large hanging whale sculpture suspended from the ceiling over a turquoise arched gallery entrance, mustard yellow and pale blue tactile exhibits on the ground, airy daylight. Playful and serene. Premium editorial travel photography, sophisticated natural color grading, tactile detail, warm natural light, 35mm, realistic. No people, no readable words, no signs, logos, graphics, or text.
+
+## `public/images/kit.webp`
+
+Landscape 3:2 photograph for a sensory-inclusive travel website. High-end editorial still life showing a sensory kit neatly arranged on a solid light warm pale sand background seen from directly above. A single pair of child-size deep teal ear defenders, a large cream canvas zippered pouch with a sage handle and brass zipper, one little mustard yellow textured sensory ball, a few rounded small white picture cards with simple childlike illustrations of a glass of water, a chair, and a sun. All objects fully visible and arranged organically, gentle directional light, beautiful soft shadows. No other objects. Premium editorial travel photography, sophisticated natural color grading, tactile detail, warm natural light, 35mm, realistic. No people, no readable words, no signs, logos, graphics, or text.

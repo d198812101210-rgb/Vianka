@@ -1,3 +1,4 @@
+import { CourseList } from "@/components/course-list";
 import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { FormSection } from "@/components/form-section";
@@ -24,22 +25,8 @@ export default async function CoursesPage() {
     <>
       <PageHeader icon="book" eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
       <section>
-        <div className="container-page grid gap-8 py-16 sm:py-20 md:grid-cols-2">
-          {c.items.map((course) => (
-            <article
-              key={course.title}
-              className="flex min-w-0 flex-col rounded-3xl bg-paper-deep p-6 sm:p-8"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="eyebrow">{course.audience}</p>
-                <span className="rounded-full bg-clay-wash px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-clay">
-                  {c.soon}
-                </span>
-              </div>
-              <h2 className="mt-5 text-3xl">{course.title}</h2>
-              <p className="mt-3 text-ink-soft">{course.body}</p>
-            </article>
-          ))}
+        <div className="container-page py-16 sm:py-20">
+          <CourseList />
         </div>
       </section>
       <FormSection id="waitlist" title={c.formTitle} lead={c.formLead}>

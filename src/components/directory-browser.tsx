@@ -3,27 +3,27 @@
 import { sampleVenues } from "@/lib/sample-venues";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import { VenueList, type VenueLabels } from "./venue-list";
 import type { Locale } from "@/i18n/config";
 import { countries, venueCategories, venueFeatures, type Venue } from "@/lib/types";
 
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
-type Labels = Pick<Dictionary, "directory" | "categories" | "features" | "countries">;
 
 export function DirectoryBrowser({
   venues,
   locale,
   labels,
   applyHref,
+  showExamples,
 }: {
   venues: Venue[];
   locale: Locale;
-  labels: Labels;
+  labels: VenueLabels;
   applyHref: string;
+  showExamples: boolean;
 }) {
   const t = labels.directory;
-  const [preview, setPreview] = useState(false);
+  const [preview, setPreview] = useState(showExamples);
   const demo = preview && venues.length === 0;
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("");
@@ -45,11 +45,13 @@ export function DirectoryBrowser({
     return (
       <div className="grid gap-6 rounded-3xl bg-paper-deep px-6 py-14 text-center sm:px-12">
         <h2 className="text-2xl sm:text-3xl">{t.emptyTitle}</h2>
-        <p className="mx-auto max-w-xl text-ink-soft">{t.emptyBody}</p>
+        {showExamples && <p className="mx-auto max-w-xl text-ink-soft">{t.emptyBody}</p>}
         <div className="flex flex-wrap justify-center gap-3">
-          <button className="btn-primary" type="button" onClick={() => setPreview(true)}>
-            {t.demo}
-          </button>
+          {showExamples && (
+            <button className="btn-primary" type="button" onClick={() => setPreview(true)}>
+              {t.demo}
+            </button>
+          )}
           <Link href={applyHref} className="btn-outline">
             {t.emptyCta}
           </Link>
@@ -66,7 +68,6 @@ export function DirectoryBrowser({
   }
 
   const hasFilters = query || country || category || feature;
-  const dateFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
     <div>
@@ -145,51 +146,7 @@ export function DirectoryBrowser({
       {filtered.length === 0 ? (
         <p className="py-10 text-center text-ink-soft">{t.noMatch}</p>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((venue) => {
-            const summary = locale === "es" ? venue.summary_es || venue.summary_en : venue.summary_en;
-            return (
-              <li
-                key={venue.id}
-                className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-white p-6"
-              >
-                <p className="eyebrow">
-                  {demo && t.demoLabel + " · "}
-                  {labels.categories[venue.category]}
-                </p>
-                <h2 className="text-2xl">{venue.name}</h2>
-                <p className="text-sm text-ink-soft">
-                  {venue.city}, {labels.countries[venue.country]}
-                </p>
-                {summary && <p className="text-[0.9375rem]">{summary}</p>}
-                {venue.features.length > 0 && (
-                  <ul className="mt-1 flex flex-wrap gap-1.5">
-                    {venue.features.map((f) => (
-                      <li
-                        key={f}
-                        className="rounded-sm bg-teal-wash px-2 py-1 text-xs font-semibold text-teal-deep"
-                      >
-                        {labels.features[f]}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="mt-auto flex items-center justify-between pt-3 text-sm">
-                  {venue.certified_on && (
-                    <span className="text-ink-soft">
-                      {t.certifiedSince} {dateFormat.format(new Date(venue.certified_on))}
-                    </span>
-                  )}
-                  {venue.website && (
-                    <a href={venue.website} target="_blank" rel="noopener noreferrer" className="link-arrow">
-                      {t.website}
-                    </a>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <VenueList venues={filtered} demo={demo} labels={labels} locale={locale} />
       )}
     </div>
   );

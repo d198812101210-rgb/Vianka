@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import { Icon } from "./icons";
 
 export function LanguageSwitch({ target, ariaLabel }: { target: Locale; ariaLabel: string }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const localized = pathname.replace(/^\/(en|es)/, "/" + target);
   return (
     <div className="flex items-center gap-2 text-sm font-semibold">
       <Icon name="globe" size={18} />
@@ -14,7 +16,14 @@ export function LanguageSwitch({ target, ariaLabel }: { target: Locale; ariaLabe
         lang === target ? (
           <Link
             key={lang}
-            href={pathname.replace(/^\/(en|es)/, "/" + target)}
+            href={localized}
+            prefetch={false}
+            onNavigate={(event) => {
+              if (window.location.search || window.location.hash) {
+                event.preventDefault();
+                router.push(localized + window.location.search + window.location.hash);
+              }
+            }}
             hrefLang={target}
             lang={target}
             aria-label={ariaLabel}

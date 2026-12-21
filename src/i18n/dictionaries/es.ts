@@ -66,7 +66,7 @@ const es: Dictionary = {
       },
       {
         title: "Capacítate.",
-        body: "Tu personal completa una formación práctica sobre necesidades sensoriales, comunicación y desescalada.",
+        body: "Tu equipo completa una capacitación y una evaluación sobre necesidades sensoriales y comunicación.",
       },
       {
         title: "Prepárate.",
@@ -92,6 +92,113 @@ const es: Dictionary = {
     accent: "de viajar.",
     explore: "Programas",
     photoAlt: "Un niño con protectores auditivos se ríe con su mamá junto al mar.",
+  },
+  plans: {
+    label: "Planes de certificación",
+    title: "Encuentra un plan para tu equipo",
+    note: "Precios anuales de ejemplo en USD. Las tarifas y los beneficios están pendientes de confirmación.",
+    from: "Desde",
+    ask: "Consultar este plan",
+    intro: "Me gustaría saber más sobre el siguiente plan",
+    professional: {
+      title: "Profesional de turismo",
+      unit: "por persona al año",
+      features: [
+        "Un guía o agente de viajes",
+        "Curso y evaluación en línea",
+        "Credencial personal",
+        "Perfil en el directorio",
+      ],
+    },
+    venue: {
+      title: "Establecimiento",
+      unit: "por local al año",
+      features: [
+        "Hasta 10 participantes",
+        "Capacitación según tu actividad",
+        "Kit sensorial para visitantes",
+        "Sello y ficha en el directorio",
+      ],
+    },
+    transport: {
+      title: "Transporte y aeropuertos",
+      unit: "por operación al año",
+      features: [
+        "Hasta 25 participantes",
+        "Embarques y traslados",
+        "Atención durante retrasos",
+        "Ficha con detalles del trayecto",
+      ],
+    },
+    responders: {
+      title: "Primeros respondientes",
+      unit: "por institución al año",
+      features: [
+        "Hasta 15 participantes",
+        "Simulaciones de emergencias",
+        "Apoyos para la comunicación",
+        "Credenciales individuales e institucionales",
+      ],
+    },
+    city: "¿Representas a una ciudad?",
+    cityLink: "Consulta el plan para destinos",
+  },
+  highlights: {
+    places: "Conoce el lugar antes de llegar",
+    modules: "Explora los ocho módulos de ejemplo",
+    topics: [
+      "Sonido, luz y multitudes",
+      "Llegadas y cambios de planes",
+      "Comunicación visual y escrita",
+      "Señales de sobrecarga sensorial",
+      "Espacios tranquilos y descansos",
+      "Información accesible al reservar",
+      "Menús y opciones para comer",
+      "Opiniones de los visitantes y seguimiento",
+    ],
+    kit: "¿Qué hay en el kit sensorial?",
+    kitLabel: "Ejemplo para establecimientos",
+    kitText:
+      "En una recepción concurrida, poder elegir ayuda. Un visitante puede pedir protectores auditivos, usar una pelota con textura o señalar una tarjeta para pedir agua.",
+    kitAlt: "Estuche de tela con protectores auditivos, una pelota y tarjetas con dibujos.",
+    kitMore:
+      "El plan propuesto para establecimientos incluye un kit. Más adelante abriremos una tienda para adquirir kits adicionales.",
+    kitLink: "Ver planes de ejemplo",
+    cityLabel: "Propuesta para destinos",
+    cityTitle: "¿Cómo sería un viaje completo?",
+    cityBody:
+      "Imagina una guía que conecte un recorrido tranquilo por el aeropuerto, un hotel con una zona de registro sin ruido y un museo con horarios de baja estimulación. Así las familias podrían planear todo el día en un solo lugar.",
+    cityLink: "Colabora con nosotros",
+    faqLabel: "Preguntas frecuentes",
+    faqTitle: "Antes de postular",
+    faqs: [
+      {
+        q: "¿Quién puede solicitar la certificación?",
+        a: "Hoteles, restaurantes, atracciones, guías y empresas de transporte pueden postular. Los servicios de policía, bomberos y emergencias cuentan con un programa propio.",
+      },
+      {
+        q: "¿Cómo se obtiene el sello?",
+        a: "El proceso propuesto incluye capacitación, evaluación y revisión de los apoyos para visitantes. Al aprobar, el establecimiento puede mostrar el sello y aparecer en el directorio.",
+      },
+      {
+        q: "¿Podemos capacitarnos en línea?",
+        a: "El programa de ejemplo tiene módulos en línea. Cuéntanos cuántas personas son, dónde están y qué idioma prefieren para definir el formato.",
+      },
+      {
+        q: "¿Qué incluye la tarifa?",
+        a: "Los ejemplos incluyen capacitación y evaluación. El plan para establecimientos también incluye un kit sensorial. Confirmaremos el precio, la renovación y el contenido del kit antes de la inscripción.",
+      },
+      {
+        q: "¿El directorio es gratuito para las familias?",
+        a: "Sí. Puedes buscar por ciudad, tipo de lugar o apoyo sensorial sin crear una cuenta. Las fichas marcadas como ejemplos son ficticias.",
+      },
+    ],
+    contact: "¿Tienes otra pregunta?",
+    contactLink: "Escríbenos",
+    apply: "Iniciar una solicitud",
+    courseNote: "Precios y duración de ejemplo",
+    familyTime: "4 sesiones · 3 horas",
+    teamTime: "3 horas · A tu ritmo",
   },
   directory: {
     title: "Encuentra lugares amigables con lo sensorial",
@@ -274,7 +381,7 @@ const es: Dictionary = {
   form: {
     name: "Tu nombre",
     email: "Correo electrónico",
-    organization: "Empresa o lugar",
+    organization: "Empresa o nombre profesional",
     agency: "Institución o departamento",
     category: "Tipo de lugar",
     country: "País",

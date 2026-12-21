@@ -1,3 +1,4 @@
+import { showExamples } from "@/lib/preview";
 import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { localePath } from "@/lib/paths";
@@ -13,10 +14,13 @@ export async function SiteFooter() {
     { href: p("/courses"), label: t.nav.courses },
     { href: p("/blog"), label: t.nav.blog },
     { href: p("/about"), label: t.nav.about },
+    ...(showExamples ? [{ href: p("#kit"), label: t.highlights.kit }] : []),
   ];
   const business = [
     { href: p("/certification"), label: t.nav.certification },
     { href: p("/first-responders"), label: t.nav.firstResponders },
+    ...(showExamples ? [{ href: p("#plans"), label: t.plans.label }] : []),
+    { href: p("#faq"), label: t.highlights.faqLabel },
     { href: p("/about#contact"), label: t.about.contactTitle },
   ];
 
@@ -33,8 +37,8 @@ export async function SiteFooter() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-ink-soft md:flex-row md:justify-between">
           <p>
-            © {/* Static year keeps the footer prerenderable; update yearly or on launch. */}2026 {t.brand.name}{" "}
-            {t.brand.suffix}. {t.footer.rights}
+            © {/* Static year keeps the footer prerenderable; update yearly or on launch. */}2026{" "}
+            {t.brand.name} {t.brand.suffix}. {t.footer.rights}
           </p>
           <p className="max-w-xl md:text-right">{t.footer.note}</p>
         </div>

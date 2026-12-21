@@ -16,6 +16,12 @@ npm run dev                  # http://localhost:3000 → redirects to /en or /es
 
 Without Supabase keys the directory and journal report unavailable data and forms show an error. When connected tables are empty, visitors can try fictional directory examples and read a short travel guide. Both disappear when records are published in the corresponding table.
 
+## Prototype examples
+
+By default, the homepage includes a sample plan comparison, course prices, a kit mockup, a city guide concept and an expandable module outline. The annual plan prices and course estimates are based on the [Base44 reference](https://travel-kind-certified.base44.app/). Set `SHOW_EXAMPLES=false` and rebuild to hide those previews and fictional venue listings. Published venues always take priority. Prices and benefits need approval before being used as offers.
+
+The plan links open an inquiry with an editable message. Selecting a plan does not submit an inquiry, start a subscription or take a payment. The existing forms save only when a visitor submits them.
+
 ## Database (Supabase)
 
 1. Create a free project at supabase.com.

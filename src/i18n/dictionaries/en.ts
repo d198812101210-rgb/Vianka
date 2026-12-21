@@ -64,7 +64,7 @@ const en = {
       },
       {
         title: "Train.",
-        body: "Your staff complete practical training on sensory needs, communication and de-escalation.",
+        body: "Your staff complete training and an assessment on sensory needs and communication.",
       },
       {
         title: "Prepare.",
@@ -90,6 +90,112 @@ const en = {
     accent: "to travel.",
     explore: "Our programs",
     photoAlt: "A child wearing ear defenders laughs with his mother by the sea.",
+  },
+  plans: {
+    label: "Certification plans",
+    title: "Find a plan for your team",
+    note: "Sample annual prices in USD. Final fees and benefits are still under review.",
+    from: "From",
+    ask: "Ask about this plan",
+    intro: "I’d like more information about the following plan",
+    professional: {
+      title: "Travel professional",
+      unit: "per person, per year",
+      features: [
+        "One guide or travel planner",
+        "Online course and assessment",
+        "Personal credential",
+        "Public directory profile",
+      ],
+    },
+    venue: {
+      title: "Venue",
+      unit: "per location, per year",
+      features: [
+        "Up to 10 team members",
+        "Training for your type of venue",
+        "Sensory Kit for guests",
+        "Badge and directory listing",
+      ],
+    },
+    transport: {
+      title: "Transport & airports",
+      unit: "per operation, per year",
+      features: [
+        "Up to 25 team members",
+        "Boarding and transfer training",
+        "Guidance for delays",
+        "Directory listing with route details",
+      ],
+    },
+    responders: {
+      title: "First responders",
+      unit: "per agency, per year",
+      features: [
+        "Up to 15 team members",
+        "Emergency scenario practice",
+        "Communication tools",
+        "Agency and individual credentials",
+      ],
+    },
+    city: "Representing a city?",
+    cityLink: "Discuss a destination plan",
+  },
+  highlights: {
+    places: "What to expect before you arrive",
+    modules: "Explore the eight sample modules",
+    topics: [
+      "Sound, light and crowds",
+      "Arrivals and changes of plan",
+      "Visual and written communication",
+      "Recognizing sensory overload",
+      "Quiet spaces and breaks",
+      "Accessible booking information",
+      "Menus and dining options",
+      "Guest feedback and follow-up",
+    ],
+    kit: "Inside the Sensory Kit",
+    kitLabel: "A preview for venues",
+    kitText:
+      "A busy lobby can feel different with a few small choices. A guest might borrow ear defenders, choose a textured ball or point to a picture card to ask for water.",
+    kitAlt: "A canvas pouch with ear defenders, a textured ball and picture cards.",
+    kitMore: "The kit is part of the proposed venue plan. A shop for extra kits is coming later.",
+    kitLink: "View sample plans",
+    cityLabel: "Destination preview",
+    cityTitle: "What would a whole trip look like?",
+    cityBody:
+      "Imagine a city guide that connects a quieter way through the airport, a hotel with a calm check-in space and a museum with quieter hours. The goal is to help families plan each part of the day in one place.",
+    cityLink: "Partner with us",
+    faqLabel: "Common questions",
+    faqTitle: "Before you apply",
+    faqs: [
+      {
+        q: "Who can apply for certification?",
+        a: "Hotels, restaurants, attractions, tour guides and transport providers can apply. Police, fire and emergency services have a dedicated training program.",
+      },
+      {
+        q: "How does a team earn the badge?",
+        a: "The proposed process includes staff training, an assessment and a review of the supports available to guests. A successful venue can display the badge and appear in the directory.",
+      },
+      {
+        q: "Can we take the training online?",
+        a: "The sample program uses online modules. Share your team size, location and preferred language so we can discuss a suitable format.",
+      },
+      {
+        q: "What does the fee cover?",
+        a: "The examples include training and assessment. The venue plan also includes a Sensory Kit. We’ll confirm the price, renewal terms and kit contents before you sign up.",
+      },
+      {
+        q: "Can families use the directory for free?",
+        a: "Yes. Anyone can search by city, venue type or sensory support without creating an account. Listings marked as examples are fictional.",
+      },
+    ],
+    contact: "Still have a question?",
+    contactLink: "Talk to us",
+    apply: "Start an application",
+    courseNote: "Sample fees and schedules",
+    familyTime: "4 sessions · 3 hours",
+    teamTime: "3 hours · Self-paced",
   },
   directory: {
     title: "Find sensory-friendly places",
@@ -269,7 +375,7 @@ const en = {
   form: {
     name: "Your name",
     email: "Email",
-    organization: "Organization or venue",
+    organization: "Organization or professional name",
     agency: "Agency or department",
     category: "Type of venue",
     country: "Country",

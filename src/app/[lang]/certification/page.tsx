@@ -1,3 +1,5 @@
+import { PlanSection } from "@/components/plan-section";
+import { showExamples } from "@/lib/preview";
 import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { FormSection } from "@/components/form-section";
@@ -29,6 +31,11 @@ export default async function CertificationPage() {
         title={c.title}
         lead={c.lead}
       >
+        {showExamples && (
+          <a href="#plans" className="btn-outline mt-8 mr-3">
+            {t.plans.label}
+          </a>
+        )}
         <a href="#apply" className="btn-primary mt-8">
           {c.formTitle}
         </a>
@@ -87,6 +94,7 @@ export default async function CertificationPage() {
         </div>
       </section>
 
+      <PlanSection />
       <FormSection id="apply" title={c.formTitle} lead={c.formLead}>
         <InquiryForm
           type="certification"
