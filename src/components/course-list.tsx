@@ -12,7 +12,7 @@ export async function CourseList({ home = false }: { home?: boolean }) {
     <div className="grid gap-6 md:grid-cols-2">
       {courses.items.map((course, index) => (
         <article
-          data-reveal={home ? "course" : undefined}
+          data-reveal="course"
           key={course.title}
           className={`flex min-w-0 flex-col rounded-3xl p-6 sm:p-9 ${index ? "bg-[#fff0d9]" : "bg-teal-wash"}`}
         >

@@ -1,68 +1,68 @@
 /* The page starts in its finished state. All motion is optional and finite. */
-.home-motion .flight-plane {
+.page-motion .flight-plane {
   offset-anchor: 189px 31px;
   offset-rotate: 0deg;
   offset-distance: 100%;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .home-motion {
+  .page-motion {
     --settle: cubic-bezier(0.22, 0.72, 0.24, 1);
     --flight-time: 1.85s cubic-bezier(0.34, 0.04, 0.26, 1) 350ms backwards;
   }
 
-  .home-motion .hero-copy > * {
+  .page-motion .hero-copy > * {
     animation: home-arrival 640ms var(--settle) backwards;
   }
-  .home-motion .hero-copy h1 {
+  .page-motion .hero-copy h1 {
     animation-delay: 65ms;
   }
-  .home-motion .hero-lead {
+  .page-motion .hero-lead {
     animation-delay: 145ms;
   }
-  .home-motion .hero-copy > div {
+  .page-motion .hero-copy > div {
     animation-delay: 220ms;
   }
-  .home-motion .hero-copy > :focus-within {
+  .page-motion .hero-copy > :focus-within {
     animation: none;
   }
-  .home-motion .hero em svg {
+  .page-motion .hero em svg {
     animation: home-underline 800ms var(--settle) 460ms backwards;
   }
 
   @supports (offset-path: path("M0 0L1 1")) and (offset-anchor: 1px 1px) {
-    .home-motion .flight-ink {
+    .page-motion .flight-ink {
       stroke-dasharray: 1;
       animation: home-trail var(--flight-time);
     }
-    .home-motion .flight-plane {
+    .page-motion .flight-plane {
       animation: home-flight var(--flight-time);
     }
   }
 
-  .home-motion .audience,
-  .home-motion #plans article,
-  .home-motion .btn-primary,
-  .home-motion .btn-outline {
+  .page-motion .audience,
+  .page-motion #plans article,
+  .page-motion .btn-primary,
+  .page-motion .btn-outline {
     transition:
       translate 260ms var(--settle),
       box-shadow 260ms ease,
       background-color 200ms,
       color 200ms;
   }
-  .home-motion a svg {
+  .page-motion a svg {
     transition:
       translate 260ms var(--settle),
       rotate 260ms var(--settle);
   }
-  .home-motion summary > span:last-child {
+  .page-motion summary > span:last-child {
     transition: rotate 250ms var(--settle);
   }
-  .home-motion details[open] > :not(summary) {
+  .page-motion details[open] > :not(summary) {
     animation: home-arrival 320ms var(--settle);
   }
   @supports (interpolate-size: allow-keywords) {
-    .home-motion details::details-content {
+    .page-motion details::details-content {
       interpolate-size: allow-keywords;
       overflow: clip;
       block-size: 0;
@@ -70,24 +70,24 @@
         block-size 320ms var(--settle),
         content-visibility 320ms allow-discrete;
     }
-    .home-motion details[open]::details-content {
+    .page-motion details[open]::details-content {
       block-size: auto;
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    .home-motion .audience:hover,
-    .home-motion #plans article:hover {
+    .page-motion .audience:hover,
+    .page-motion #plans article:hover {
       translate: 0 -4px;
       box-shadow: 0 12px 26px -14px #123d3b38;
     }
-    .home-motion :is(.btn-primary, .btn-outline):hover {
+    .page-motion :is(.btn-primary, .btn-outline):hover {
       translate: 0 -2px;
     }
-    .home-motion a:hover > svg:last-child,
-    .home-motion .audience:hover div svg {
+    .page-motion a:hover > svg:last-child,
+    .page-motion .audience:hover div svg {
       translate: 3px 0;
     }
-    .home-motion a[href^="#"]:hover > svg:last-child {
+    .page-motion a[href^="#"]:hover > svg:last-child {
       translate: 0 3px;
     }
   }

@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/page-motion";
 import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { FormSection } from "@/components/form-section";
@@ -21,9 +22,9 @@ export default async function FirstRespondersPage() {
   const r = t.responders;
 
   return (
-    <>
+    <PageMotion>
       <PageHeader
-        photo={{ src: "/images/responder-support.webp", alt: r.photoAlt }}
+        photo={{ src: "/images/responder-support.webp", alt: r.photoAlt, reveal: "sweep" }}
         eyebrow={r.eyebrow}
         title={r.title}
         lead={r.lead}
@@ -35,10 +36,10 @@ export default async function FirstRespondersPage() {
 
       <section className="border-b border-line">
         <div className="container-page py-16 sm:py-20">
-          <h2 className="text-3xl sm:text-4xl">{r.modulesTitle}</h2>
+          <h2 data-reveal="title" className="text-3xl sm:text-4xl">{r.modulesTitle}</h2>
           <ol className="mt-10 divide-y divide-line border-y border-line">
             {r.modules.map((m, i) => (
-              <li key={m.title} className="grid gap-2 py-6 md:grid-cols-[4rem_1fr_1.6fr] md:gap-8">
+              <li data-reveal="number" key={m.title} className="grid gap-2 py-6 md:grid-cols-[4rem_1fr_1.6fr] md:gap-8">
                 <span className="font-serif text-2xl text-clay">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-xl sm:text-2xl">{m.title}</h3>
                 <p className="text-ink-soft">{m.body}</p>
@@ -51,16 +52,16 @@ export default async function FirstRespondersPage() {
       <section>
         <div className="container-page grid gap-12 py-16 sm:py-20 md:grid-cols-2">
           <div>
-            <h2 className="text-2xl sm:text-3xl">{r.whoTitle}</h2>
+            <h2 data-reveal="title" className="text-2xl sm:text-3xl">{r.whoTitle}</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
               {r.who.map((w) => (
-                <li key={w} className="border border-ink/20 px-3 py-1.5 font-semibold">
+                <li data-reveal="tag" key={w} className="border border-ink/20 px-3 py-1.5 font-semibold">
                   {w}
                 </li>
               ))}
             </ul>
           </div>
-          <div>
+          <div data-reveal="heading">
             <h2 className="text-2xl sm:text-3xl">{r.formatTitle}</h2>
             <p className="mt-6 text-lg text-ink-soft">{r.formatBody}</p>
           </div>
@@ -75,6 +76,6 @@ export default async function FirstRespondersPage() {
           submitLabel={t.form.submitRequest}
         />
       </FormSection>
-    </>
+    </PageMotion>
   );
 }

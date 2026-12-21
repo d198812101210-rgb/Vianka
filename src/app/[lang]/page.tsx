@@ -1,4 +1,4 @@
-import { HomeMotion } from "@/components/home-motion";
+import { PageMotion } from "@/components/page-motion";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { PlanSection } from "@/components/plan-section";
 import { CourseList } from "@/components/course-list";
@@ -31,7 +31,7 @@ export default async function HomePage() {
   const copy = t.highlights;
 
   return (
-    <HomeMotion>
+    <PageMotion home>
       <section className="hero">
         <HeroSlideshow labels={h.slideshow} />
         <div className="container-page relative">
@@ -336,6 +336,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-    </HomeMotion>
+    </PageMotion>
   );
 }

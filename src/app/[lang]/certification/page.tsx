@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/page-motion";
 import { PlanSection } from "@/components/plan-section";
 import { showExamples } from "@/lib/preview";
 import { alternates } from "@/lib/metadata";
@@ -24,9 +25,9 @@ export default async function CertificationPage() {
   const c = t.certification;
 
   return (
-    <>
+    <PageMotion>
       <PageHeader
-        photo={{ src: "/images/hotel-team.webp", alt: c.photoAlt }}
+        photo={{ src: "/images/hotel-team.webp", alt: c.photoAlt, reveal: "window" }}
         eyebrow={c.eyebrow}
         title={c.title}
         lead={c.lead}
@@ -43,10 +44,10 @@ export default async function CertificationPage() {
 
       <section className="border-b border-line">
         <div className="container-page py-16 sm:py-20">
-          <h2 className="text-3xl sm:text-4xl">{c.includedTitle}</h2>
+          <h2 data-reveal="title" className="text-3xl sm:text-4xl">{c.includedTitle}</h2>
           <ul className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {c.included.map((item, i) => (
-              <li key={item.title} className="grid grid-cols-[auto_1fr] gap-5">
+              <li data-reveal="number" key={item.title} className="grid grid-cols-[auto_1fr] gap-5">
                 <span className="font-serif text-3xl leading-none text-clay">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -62,13 +63,10 @@ export default async function CertificationPage() {
 
       <section className="border-b border-line bg-teal-wash/60">
         <div className="container-page grid items-center gap-12 py-16 sm:py-20 md:grid-cols-[auto_1fr]">
-          <Seal
-            id="cert"
-            ringText={c.ring}
-            className="mx-auto w-48 sm:w-56"
-            title={`${t.brand.name} ${t.brand.suffix}`}
-          />
-          <div className="max-w-2xl">
+          <div data-reveal="seal" className="relative mx-auto w-48 sm:w-56">
+            <Seal id="cert" ringText={c.ring} title={`${t.brand.name} ${t.brand.suffix}`} />
+          </div>
+          <div data-reveal="heading" className="max-w-2xl">
             <h2 className="text-3xl sm:text-4xl">{c.badgeTitle}</h2>
             <p className="mt-4 text-lg text-ink-soft">{c.badgeBody}</p>
           </div>
@@ -78,16 +76,16 @@ export default async function CertificationPage() {
       <section>
         <div className="container-page grid gap-12 py-16 sm:py-20 md:grid-cols-2">
           <div>
-            <h2 className="text-2xl sm:text-3xl">{c.whoTitle}</h2>
+            <h2 data-reveal="title" className="text-2xl sm:text-3xl">{c.whoTitle}</h2>
             <ul className="mt-6 divide-y divide-line border-y border-line">
               {c.who.map((w) => (
-                <li key={w} className="py-3 text-lg">
+                <li data-reveal="question" key={w} className="py-3 text-lg">
                   {w}
                 </li>
               ))}
             </ul>
           </div>
-          <div>
+          <div data-reveal="heading">
             <h2 className="text-2xl sm:text-3xl">{c.pricingTitle}</h2>
             <p className="mt-6 text-lg text-ink-soft">{c.pricingBody}</p>
           </div>
@@ -103,6 +101,6 @@ export default async function CertificationPage() {
           submitLabel={t.form.submitApply}
         />
       </FormSection>
-    </>
+    </PageMotion>
   );
 }

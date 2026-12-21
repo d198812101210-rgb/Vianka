@@ -21,11 +21,13 @@ export function PostList({
   locale,
   readLabel,
   className = "",
+  reveal = false,
 }: {
   posts: Post[];
   locale: Locale;
   readLabel: string;
   className?: string;
+  reveal?: boolean;
 }) {
   return (
     <ul className={`grid gap-10 md:grid-cols-3 ${className}`}>
@@ -33,7 +35,7 @@ export function PostList({
         const { title, excerpt } = localizedPost(post, locale);
         const href = localePath(locale, `/blog/${post.slug}`);
         return (
-          <li key={post.id} className="flex flex-col border-t border-line pt-5">
+          <li key={post.id} data-reveal={reveal ? "post" : undefined} className="flex flex-col border-t border-line pt-5">
             <time dateTime={post.published_at} className="text-sm text-ink-soft">
               {formatDate(post.published_at, locale)}
             </time>

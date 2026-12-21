@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/page-motion";
 import { CourseList } from "@/components/course-list";
 import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -22,7 +23,7 @@ export default async function CoursesPage() {
   const c = t.courses;
 
   return (
-    <>
+    <PageMotion>
       <PageHeader icon="book" eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
       <section>
         <div className="container-page py-16 sm:py-20">
@@ -37,6 +38,6 @@ export default async function CoursesPage() {
           submitLabel={t.form.submitWaitlist}
         />
       </FormSection>
-    </>
+    </PageMotion>
   );
 }

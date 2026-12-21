@@ -1,3 +1,4 @@
+import { PageMotion } from "@/components/page-motion";
 import { showExamples } from "@/lib/preview";
 import { alternates } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -22,7 +23,7 @@ export default async function DirectoryPage() {
   const venues = await getVenues();
 
   return (
-    <>
+    <PageMotion>
       <PageHeader icon="pin" eyebrow={t.nav.directory} title={t.directory.title} lead={t.directory.lead} />
       <div className="container-page py-12 sm:py-16">
         {venues === null ? (
@@ -42,6 +43,6 @@ export default async function DirectoryPage() {
           />
         )}
       </div>
-    </>
+    </PageMotion>
   );
 }

@@ -1,5 +1,5 @@
 /* A line between the numbered stops stays visible after the drawing finishes. */
-.home-motion [data-reveal="step"]:not(:last-child)::after {
+.page-motion [data-reveal="step"]:not(:last-child)::after {
   content: "";
   position: absolute;
   left: 15px;
@@ -14,27 +14,51 @@
   offset-rotate: 0deg;
 }
 
+.page-intro .story-route {
+  color: var(--color-teal);
+}
+.page-intro .story-route g path[stroke] {
+  stroke: var(--color-paper);
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
-  .home-motion {
+  .page-motion {
     overflow-x: clip;
+    --delay: 0ms;
     --glide: cubic-bezier(.16,.76,.22,1);
     --spring: cubic-bezier(.25,1.52,.38,1);
   }
-  .home-motion [data-motion="waiting"]:not(:focus-within) {
+  .page-motion [data-motion="waiting"]:not(:focus-within) {
     opacity: 0;
   }
-  .home-motion [data-motion="enter"] {
+  .page-motion :is(.page-intro, [data-motion="enter"]) {
     /* Titles rise through a mask while the eyebrow opens sideways. */
-    &[data-reveal="heading"] {
-      .eyebrow {
+    &.page-intro, &[data-reveal="heading"] {
+      .eyebrow, > time {
         animation: home-underline 660ms var(--glide) backwards;
       }
-      .section-title {
+      h1, h2 {
         animation: title-rise 850ms var(--glide) 90ms backwards;
       }
-      > p:not(.eyebrow), > a, > ul > li {
+      > p:not(.eyebrow), &[data-reveal="heading"] > a, > ul > li {
         animation: travel-in 720ms var(--glide) 250ms backwards;
       }
+    }
+    &[data-reveal="title"] {
+      animation: title-rise 850ms var(--glide) backwards;
+    }
+    &[data-reveal="number"] {
+      > span { animation: pop-in 480ms var(--spring) var(--delay) backwards; }
+      > :not(span) { animation: travel-in 680ms var(--glide) calc(var(--delay) + 85ms) backwards; }
+    }
+    &[data-reveal="tag"] {
+      animation: pop-in 510ms var(--spring) var(--delay) backwards;
+    }
+    &[data-reveal="text"], &[data-reveal="post"] {
+      animation: travel-in 850ms var(--glide) var(--delay) backwards;
+    }
+    &[data-reveal="signature"] {
+      animation: home-underline 1s ease-in-out calc(var(--delay) + 180ms) backwards;
     }
 
     /* Each card pivots from its lower edge, then its icon draws in. */
@@ -45,6 +69,7 @@
       &:first-child { --lean: 9deg; }
       &:last-child { --lean: -9deg; }
     }
+    .intro-icon,
     &:is([data-reveal="program"], [data-reveal="plan"]) > span:first-child {
       animation: pop-in 520ms var(--spring) calc(var(--delay) + 230ms) backwards;
       path {
@@ -144,7 +169,7 @@
         --turn: 55deg;
         transform-origin: left center;
       }
-      h3 { animation: title-rise 640ms var(--glide) calc(var(--delay) + 180ms) backwards; }
+      h2, h3 { animation: title-rise 640ms var(--glide) calc(var(--delay) + 180ms) backwards; }
     }
     &[data-reveal="question"] {
       animation: home-underline 740ms var(--glide) var(--delay) backwards;
@@ -160,24 +185,24 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .home-motion [data-reveal="place"] img {
+    .page-motion [data-reveal="place"] img {
       transition: scale 720ms var(--glide);
       transform-origin: bottom;
     }
-    .home-motion [data-reveal="place"]:hover img { scale: 1.07; }
-    .home-motion .audience-icon,
-    .home-motion #plans article > span:first-child {
+    .page-motion [data-reveal="place"]:hover img { scale: 1.07; }
+    .page-motion .audience-icon,
+    .page-motion #plans article > span:first-child {
       transition: scale 400ms var(--spring), rotate 350ms var(--glide);
     }
-    .home-motion .audience:hover .audience-icon,
-    .home-motion #plans article:hover > span:first-child {
+    .page-motion .audience:hover .audience-icon,
+    .page-motion #plans article:hover > span:first-child {
       scale: 1.14;
       rotate: -9deg;
     }
-    .home-motion [data-reveal="course"] {
+    .page-motion [data-reveal="course"] {
       transition: translate 360ms var(--glide), box-shadow 360ms ease;
     }
-    .home-motion [data-reveal="course"]:hover {
+    .page-motion [data-reveal="course"]:hover {
       translate: 0 -7px;
       box-shadow: 0 16px 30px -20px #123d3b55;
     }

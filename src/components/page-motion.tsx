@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import "./home-motion.css";
+import "./page-motion.css";
 import "./section-motion.css";
 
 const revealPauseMs = 120;
 const bottomInset = () => Math.min(240, Math.round(window.innerHeight * 0.23));
 
-export function HomeMotion({ children }: { children: ReactNode }) {
+export function PageMotion({ children, home = false }: { children: ReactNode; home?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,10 +52,11 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       }
     }
 
-    // Keep the server-rendered page visible, including on restored scroll positions.
+    // The homepage has its own opening sequence. Leave restored views and anchor jumps in place.
+    const animateFirstView = !home && window.scrollY === 0 && !window.location.hash;
     for (const item of items) {
       const top = item.getBoundingClientRect().top;
-      if (top < window.innerHeight - inset || item.matches(":focus-within")) continue;
+      if ((!animateFirstView && top < window.innerHeight - inset) || item.matches(":focus-within")) continue;
       item.dataset.motion = "waiting";
       observer.observe(item);
     }
@@ -99,10 +100,10 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     window.addEventListener("resize", resize);
     reduced.addEventListener("change", stop);
     return stop;
-  }, []);
+  }, [home]);
 
   return (
-    <div ref={root} className="home-motion">
+    <div ref={root} className="page-motion">
       {children}
     </div>
   );
