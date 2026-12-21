@@ -96,6 +96,7 @@ const en = {
       coast: "A child wearing ear defenders laughs with his mother by the sea.",
       hospitality: "A hotel receptionist offers ear defenders to a guest at check-in.",
       responders: "Two paramedics practice using a picture communication board beside an ambulance.",
+      aircraft: "A passenger jet flies over a sunlit coast and turquoise waters.",
     },
   },
   plans: {

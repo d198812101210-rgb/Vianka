@@ -58,3 +58,22 @@ export function FlightPath() {
     </svg>
   );
 }
+
+export function StoryRoute() {
+  const route = "M6 65C61 6 87 99 155 79C218 60 196 6 169 26C162 31 159 38 159 38C149 8 111 19 123 49C138 87 244 117 325 40";
+  return (
+    <svg
+      aria-hidden="true"
+      className="story-route mt-5 w-72 max-w-full text-[#ffcd80] lg:w-96"
+      viewBox="0 0 374 108"
+      fill="none"
+    >
+      <circle cx="6" cy="65" r="4" fill="currentColor" />
+      <path d={route} stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" pathLength="1" />
+      <g style={{ offsetPath: `path("${route}")` }}>
+        <path d="M309 26 370 4l-20 61-16-18-14 11 4-18z" fill="currentColor" />
+        <path d="M324 40 364 10l-30 37-14 11" stroke="var(--color-teal-deep)" strokeWidth="2" />
+      </g>
+    </svg>
+  );
+}

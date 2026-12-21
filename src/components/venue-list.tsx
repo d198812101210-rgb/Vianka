@@ -33,6 +33,7 @@ export function VenueList({
         const photo = demo && images[venue.slug];
         return (
           <li
+            data-reveal="place"
             key={venue.id}
             className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-white"
           >

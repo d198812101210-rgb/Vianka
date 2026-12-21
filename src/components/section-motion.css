@@ -1,0 +1,257 @@
+/* A line between the numbered stops stays visible after the drawing finishes. */
+.home-motion [data-reveal="step"]:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  inset-block: 36px -12px;
+  border-left: 2px dashed #85bdb1;
+  transform-origin: top;
+}
+
+.story-route g {
+  offset-anchor: 325px 40px;
+  offset-distance: 100%;
+  offset-rotate: 0deg;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home-motion {
+    overflow-x: clip;
+    --glide: cubic-bezier(.16,.76,.22,1);
+    --spring: cubic-bezier(.25,1.52,.38,1);
+  }
+  .home-motion [data-motion="waiting"]:not(:focus-within) {
+    opacity: 0;
+  }
+  .home-motion [data-motion="enter"] {
+    /* Titles rise through a mask while the eyebrow opens sideways. */
+    &[data-reveal="heading"] {
+      .eyebrow {
+        animation: home-underline 660ms var(--glide) backwards;
+      }
+      .section-title {
+        animation: title-rise 850ms var(--glide) 90ms backwards;
+      }
+      > p:not(.eyebrow), > a, > ul > li {
+        animation: travel-in 720ms var(--glide) 250ms backwards;
+      }
+    }
+
+    /* Each card pivots from its lower edge, then its icon draws in. */
+    &[data-reveal="program"] {
+      --lean: 0deg;
+      transform-origin: 50% 100%;
+      animation: fan-card 880ms var(--glide) var(--delay) backwards;
+      &:first-child { --lean: 9deg; }
+      &:last-child { --lean: -9deg; }
+    }
+    &:is([data-reveal="program"], [data-reveal="plan"]) > span:first-child {
+      animation: pop-in 520ms var(--spring) calc(var(--delay) + 230ms) backwards;
+      path {
+        stroke-dasharray: 100;
+        animation: draw-icon 750ms ease-out calc(var(--delay) + 360ms) backwards;
+      }
+    }
+
+    &[data-reveal="place"] {
+      animation: postcard 940ms var(--glide) var(--delay) backwards;
+      > img {
+        animation: focus-photo 1.3s var(--glide) var(--delay) backwards;
+      }
+      > div > p svg {
+        animation: drop-pin 600ms ease-out calc(var(--delay) + 410ms) backwards;
+      }
+    }
+
+    /* The window expands from a round porthole. The seal lands separately. */
+    &[data-reveal="window"] {
+      animation: open-window 1.1s var(--glide) backwards;
+    }
+    &[data-reveal="seal"] {
+      animation: stamp-seal 780ms ease-out 160ms backwards;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 3%;
+        border: 3px solid #efa936;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        animation: stamp-ring 650ms ease-out 485ms backwards;
+      }
+    }
+    &[data-reveal="step"] {
+      > span { animation: pop-in 480ms var(--spring) var(--delay) backwards; }
+      > p { animation: travel-in 680ms var(--glide) calc(var(--delay) + 85ms) backwards; }
+      &::after { animation: connect-stops 500ms ease-out calc(var(--delay) + 150ms) backwards; }
+    }
+
+    /* The responder photo slides out from behind a narrow band of gold. */
+    &[data-reveal="sweep"] {
+      animation: photo-sweep 1s var(--glide) backwards;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: #ffcd80;
+        transform: translateX(120%) skewX(-12deg);
+        animation: gold-edge 1s var(--glide) 105ms backwards;
+      }
+    }
+    &[data-reveal="kit"] {
+      animation: unpack-kit 960ms var(--glide) backwards;
+    }
+    &:is([data-reveal="kit"], [data-reveal="sweep"], [data-reveal="window"]) img {
+      animation: focus-photo 1.45s var(--glide) backwards;
+    }
+
+    &[data-reveal="plan"] {
+      transform-origin: 50% 15%;
+      animation: plan-fold 920ms var(--glide) var(--delay) backwards;
+      strong {
+        animation: title-rise 640ms var(--glide) calc(var(--delay) + 260ms) backwards;
+      }
+      li svg {
+        animation: pop-in 450ms var(--spring) calc(var(--delay) + 440ms) backwards;
+      }
+      li:nth-child(2) svg { animation-delay: calc(var(--delay) + 530ms); }
+      li:nth-child(3) svg { animation-delay: calc(var(--delay) + 620ms); }
+    }
+
+    &[data-reveal="story"] {
+      p { animation: travel-in 900ms var(--glide) backwards; }
+      p:nth-child(2) { animation-delay: 180ms; }
+      p:last-of-type { animation: home-underline 1s ease-in-out 520ms backwards; }
+      a { animation: travel-in 650ms var(--glide) 720ms backwards; }
+    }
+    .story-route > path {
+      stroke-dasharray: 1;
+      animation: home-trail 1.85s ease-in-out 300ms backwards;
+    }
+    @supports (offset-path: path("M0 0L1 1")) and (offset-anchor: 1px 1px) {
+      .story-route g {
+        animation: story-flight 1.85s ease-in-out 300ms backwards;
+      }
+    }
+
+    /* The courses open like the two pages of a book. */
+    &[data-reveal="course"] {
+      --turn: -55deg;
+      transform-origin: right center;
+      animation: page-turn 960ms var(--glide) var(--delay) backwards;
+      &:nth-child(even) {
+        --turn: 55deg;
+        transform-origin: left center;
+      }
+      h3 { animation: title-rise 640ms var(--glide) calc(var(--delay) + 180ms) backwards; }
+    }
+    &[data-reveal="question"] {
+      animation: home-underline 740ms var(--glide) var(--delay) backwards;
+      summary > span:last-child svg {
+        animation: pop-in 460ms var(--spring) calc(var(--delay) + 340ms) backwards;
+      }
+    }
+    &[data-reveal="contact"] {
+      h2 { animation: title-rise 850ms var(--glide) backwards; }
+      a { animation: pop-in 580ms var(--spring) 210ms backwards; }
+      a + a { animation-delay: 350ms; }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-motion [data-reveal="place"] img {
+      transition: scale 720ms var(--glide);
+      transform-origin: bottom;
+    }
+    .home-motion [data-reveal="place"]:hover img { scale: 1.07; }
+    .home-motion .audience-icon,
+    .home-motion #plans article > span:first-child {
+      transition: scale 400ms var(--spring), rotate 350ms var(--glide);
+    }
+    .home-motion .audience:hover .audience-icon,
+    .home-motion #plans article:hover > span:first-child {
+      scale: 1.14;
+      rotate: -9deg;
+    }
+    .home-motion [data-reveal="course"] {
+      transition: translate 360ms var(--glide), box-shadow 360ms ease;
+    }
+    .home-motion [data-reveal="course"]:hover {
+      translate: 0 -7px;
+      box-shadow: 0 16px 30px -20px #123d3b55;
+    }
+  }
+}
+
+@keyframes title-rise {
+  from { clip-path: inset(0 0 100%); transform: translateY(48px) skewY(3deg); }
+  to { clip-path: inset(-8%); transform: none; }
+}
+@keyframes travel-in {
+  from { opacity: 0; transform: translateX(36px); }
+}
+@keyframes fan-card {
+  from { opacity: 0; transform: translateY(72px) rotate(var(--lean)) scale(.82); }
+  70% { opacity: 1; transform: translateY(-5px) rotate(0) scale(1.005); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: rotate(-24deg) scale(.25); }
+}
+@keyframes draw-icon {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes postcard {
+  from { opacity: 0; transform: perspective(1050px) rotateY(-26deg) translateY(68px) scale(.9); }
+}
+@keyframes focus-photo {
+  from { transform: scale(1.24); }
+}
+@keyframes drop-pin {
+  from { opacity: 0; transform: translateY(-30px); }
+  52% { opacity: 1; transform: translateY(2px) scale(1.12,.8); }
+  76% { transform: translateY(-5px); }
+}
+@keyframes open-window {
+  from { clip-path: inset(22% 37% round 44%); opacity: .15; }
+  55% { clip-path: inset(2% 16% round 30%); opacity: 1; }
+  to { clip-path: inset(0 round 24px); }
+}
+@keyframes stamp-seal {
+  from { opacity: 0; transform: translateY(-58px) scale(1.4) rotate(-52deg); }
+  42% { opacity: 1; transform: scale(.86) rotate(7deg); }
+  66% { transform: scale(1.06) rotate(-3deg); }
+}
+@keyframes stamp-ring {
+  from { opacity: 1; transform: scale(.92); }
+  to { opacity: 0; transform: scale(1.48); }
+}
+@keyframes connect-stops {
+  from { transform: scaleY(0); }
+}
+@keyframes photo-sweep {
+  from { clip-path: polygon(-20% 0, 0 0, -20% 100%, -20% 100%); }
+  to { clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%); }
+}
+@keyframes gold-edge {
+  from { transform: translateX(-8%) skewX(-12deg); }
+}
+@keyframes unpack-kit {
+  from { clip-path: inset(48% 14% round 24px); transform: rotate(-5deg) scale(.9); }
+  to { clip-path: inset(0 round 24px); transform: none; }
+}
+@keyframes plan-fold {
+  from { opacity: 0; transform: perspective(980px) translateY(68px) rotateX(-44deg) scale(.9); }
+  70% { opacity: 1; transform: perspective(980px) translateY(-5px) rotateX(2deg); }
+}
+@keyframes story-flight {
+  from { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  35% { offset-rotate: -32deg; }
+  56% { offset-rotate: 42deg; }
+  to { offset-distance: 100%; }
+}
+@keyframes page-turn {
+  from { opacity: 0; transform: perspective(1400px) rotateY(var(--turn)); }
+}

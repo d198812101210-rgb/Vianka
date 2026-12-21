@@ -7,7 +7,7 @@ import { showExamples } from "@/lib/preview";
 import { sampleVenues } from "@/lib/sample-venues";
 import Image from "next/image";
 import Link from "next/link";
-import { FlightPath, Icon } from "@/components/icons";
+import { FlightPath, Icon, StoryRoute } from "@/components/icons";
 import { Seal } from "@/components/seal";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getPosts, getVenues } from "@/lib/data";
@@ -77,7 +77,7 @@ export default async function HomePage() {
           {h.audiences.map((a) => {
             const item = audiences[a.key as keyof typeof audiences];
             return (
-              <Link href={p(item.path)} key={a.key} className={`audience ${a.key}`}>
+              <Link data-reveal="program" href={p(item.path)} key={a.key} className={`audience ${a.key}`}>
                 <span className="audience-icon">
                   <Icon name={item.icon} size={29} />
                 </span>
@@ -97,7 +97,7 @@ export default async function HomePage() {
       {featured && featured.length > 0 && (
         <section id="places" className="border-y border-line bg-paper-deep/60 py-14 sm:py-20">
           <div className="container-page">
-            <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div data-reveal="heading" className="mb-8 flex flex-wrap items-end justify-between gap-5">
               <div>
                 <p className="eyebrow">{t.nav.directory}</p>
                 <h2 className="section-title">{copy.places}</h2>
@@ -110,7 +110,7 @@ export default async function HomePage() {
             </div>
             <VenueList venues={featured} labels={t} locale={locale} demo={demo} heading="h3" />
             {showExamples && (
-              <details data-reveal className="group mt-8 border-t border-line pt-6">
+              <details data-reveal="question" className="group mt-8 border-t border-line pt-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5">
                   <span>
                     <span className="eyebrow block">{copy.cityLabel}</span>
@@ -133,29 +133,28 @@ export default async function HomePage() {
 
       <section className="container-page grid items-center gap-9 py-16 md:grid-cols-2 md:gap-16 sm:py-24">
         <div className="relative">
-          <Image
-            data-reveal
-            src="/images/hotel-team.webp"
-            width={1200}
-            height={800}
-            alt={t.certification.photoAlt}
-            className="aspect-[1.4] rounded-3xl object-cover"
-            sizes="(min-width:768px) 46vw, 100vw"
-          />
-          <Seal
-            id="home"
-            ringText={t.certification.ring}
-            className="home-seal absolute -bottom-5 right-4 w-[28%] rounded-full bg-paper p-1"
-          />
+          <div data-reveal="window" className="overflow-hidden rounded-3xl">
+            <Image
+              src="/images/hotel-team.webp"
+              width={1200}
+              height={800}
+              alt={t.certification.photoAlt}
+              className="aspect-[1.4] object-cover"
+              sizes="(min-width:768px) 46vw, 100vw"
+            />
+          </div>
+          <div data-reveal="seal" className="home-seal absolute -bottom-5 right-4 w-[28%] rounded-full bg-paper p-1">
+            <Seal id="home" ringText={t.certification.ring} />
+          </div>
         </div>
         <div>
-          <div data-reveal>
+          <div data-reveal="heading">
             <p className="eyebrow">{t.certification.eyebrow}</p>
             <h2 className="section-title">{h.processTitle}</h2>
           </div>
           <ol className="my-7 grid gap-4">
             {h.process.map((step, index) => (
-              <li data-reveal key={step.title} className="flex gap-4">
+              <li data-reveal="step" key={step.title} className="relative flex gap-4">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-teal-wash text-sm font-bold text-teal-deep">
                   {index + 1}
                 </span>
@@ -195,7 +194,7 @@ export default async function HomePage() {
 
       <section className="bg-teal-wash">
         <div className="container-page grid items-center gap-9 py-16 md:grid-cols-2 md:gap-16 sm:py-24">
-          <div data-reveal>
+          <div data-reveal="heading">
             <p className="eyebrow">{h.respondersEyebrow}</p>
             <h2 className="section-title">{h.respondersTitle}</h2>
             <p className="mt-5 text-lg text-ink-soft">{h.respondersBody}</p>
@@ -204,15 +203,15 @@ export default async function HomePage() {
               <Icon name="arrow" />
             </Link>
           </div>
-          <Image
-            data-reveal
-            src="/images/responder-support.webp"
-            alt={t.responders.photoAlt}
-            width={1200}
-            height={800}
-            className="rounded-3xl"
-            sizes="(min-width:768px) 46vw, 100vw"
-          />
+          <div data-reveal="sweep" className="relative overflow-hidden rounded-3xl">
+            <Image
+              src="/images/responder-support.webp"
+              alt={t.responders.photoAlt}
+              width={1200}
+              height={800}
+              sizes="(min-width:768px) 46vw, 100vw"
+            />
+          </div>
         </div>
       </section>
 
@@ -223,16 +222,16 @@ export default async function HomePage() {
           id="kit"
           className="container-page grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 sm:py-24"
         >
-          <Image
-            data-reveal
-            src="/images/kit.webp"
-            alt={copy.kitAlt}
-            width={1200}
-            height={800}
-            className="rounded-3xl"
-            sizes="(min-width:768px) 46vw, 100vw"
-          />
-          <div data-reveal>
+          <div data-reveal="kit" className="overflow-hidden rounded-3xl">
+            <Image
+              src="/images/kit.webp"
+              alt={copy.kitAlt}
+              width={1200}
+              height={800}
+              sizes="(min-width:768px) 46vw, 100vw"
+            />
+          </div>
+          <div data-reveal="heading">
             <p className="eyebrow">{copy.kitLabel}</p>
             <h2 className="section-title">{copy.kit}</h2>
             <p className="mt-5 text-lg text-ink-soft">{copy.kitText}</p>
@@ -247,11 +246,12 @@ export default async function HomePage() {
 
       <section className="bg-teal-deep text-paper">
         <div className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div data-reveal>
+          <div data-reveal="heading">
             <p className="eyebrow text-[#ffcd80]">{h.storyEyebrow}</p>
             <h2 className="section-title">{h.storyTitle}</h2>
+            <StoryRoute />
           </div>
-          <div data-reveal className="space-y-5 text-lg text-paper/95">
+          <div data-reveal="story" className="space-y-5 text-lg text-paper/95">
             {h.story.map((para) => (
               <p key={para}>{para}</p>
             ))}
@@ -268,7 +268,7 @@ export default async function HomePage() {
       </section>
 
       <section className="container-page py-16 sm:py-20">
-        <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div data-reveal="heading" className="mb-8 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="eyebrow">{t.nav.courses}</p>
             <h2 className="section-title">{h.coursesTitle}</h2>
@@ -283,7 +283,7 @@ export default async function HomePage() {
       </section>
 
       <section className="bg-paper-deep py-14 sm:py-16">
-        <div data-reveal className="container-page">
+        <div data-reveal="heading" className="container-page">
           <p className="eyebrow">{t.nav.blog}</p>
           {posts?.length ? (
             <>
@@ -304,13 +304,13 @@ export default async function HomePage() {
       </section>
 
       <section id="faq" className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.7fr]">
-        <div data-reveal>
+        <div data-reveal="heading">
           <p className="eyebrow">{copy.faqLabel}</p>
           <h2 className="section-title">{copy.faqTitle}</h2>
         </div>
-        <div data-reveal className="divide-y divide-line border-y border-line">
+        <div className="divide-y divide-line border-y border-line">
           {copy.faqs.map((item) => (
-            <details className="group" key={item.q}>
+            <details data-reveal="question" className="group" key={item.q}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-semibold">
                 {item.q}
                 <span className="text-teal group-open:rotate-45">
@@ -323,7 +323,7 @@ export default async function HomePage() {
         </div>
       </section>
       <section className="bg-teal-wash py-12">
-        <div data-reveal className="container-page flex flex-wrap items-center justify-between gap-6">
+        <div data-reveal="contact" className="container-page flex flex-wrap items-center justify-between gap-6">
           <h2 className="text-3xl sm:text-4xl">{copy.contact}</h2>
           <div className="flex flex-wrap gap-3">
             <Link href={p("/about#contact")} className="btn-outline">

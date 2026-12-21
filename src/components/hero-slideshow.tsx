@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
-const photos = ["coast", "hospitality", "responders"] as const;
+const photos = ["coast", "hospitality", "responders", "aircraft"] as const;
 const intervalMs = 3000;
 
 export function HeroSlideshow({ labels }: { labels: Dictionary["home"]["slideshow"] }) {
@@ -50,23 +50,27 @@ export function HeroSlideshow({ labels }: { labels: Dictionary["home"]["slidesho
     <>
       <div className="hero-photo" ref={frame}>
         {photos.map((photo, index) => (
-          <Image
-            key={photo}
-            className={`hero-${photo}`}
-            src={`/images/${photo}.webp`}
-            fill
-            unoptimized
-            preload={index === 0}
-            fetchPriority={index === 0 ? "high" : "low"}
-            alt={labels[photo]}
-            aria-hidden={active !== index}
-            onLoad={() =>
-              setLoaded((prev) => prev.includes(index) ? prev : [...prev, index].sort((a, b) => a - b))
-            }
-            onError={() => {
-              if (index === active) setActive(loaded[0] ?? (index + 1) % photos.length);
-            }}
-          />
+          <picture key={photo}>
+            {photo === "aircraft" && (
+              <source media="(min-width: 768px) and (max-width: 1239px)" srcSet="/images/aircraft-tablet.webp" />
+            )}
+            <Image
+              className={`hero-${photo}`}
+              src={`/images/${photo}.webp`}
+              fill
+              unoptimized
+              preload={index === 0}
+              fetchPriority={index === 0 ? "high" : "low"}
+              alt={labels[photo]}
+              aria-hidden={active !== index}
+              onLoad={() =>
+                setLoaded((prev) => prev.includes(index) ? prev : [...prev, index].sort((a, b) => a - b))
+              }
+              onError={() => {
+                if (index === active) setActive(loaded[0] ?? (index + 1) % photos.length);
+              }}
+            />
+          </picture>
         ))}
       </div>
       {loaded.length > 1 && (

@@ -50,7 +50,6 @@
       background-color 200ms,
       color 200ms;
   }
-  .home-motion .audience-icon,
   .home-motion a svg {
     transition:
       translate 260ms var(--settle),
@@ -80,9 +79,6 @@
     .home-motion #plans article:hover {
       translate: 0 -4px;
       box-shadow: 0 12px 26px -14px #123d3b38;
-    }
-    .home-motion .audience:hover .audience-icon {
-      rotate: -7deg;
     }
     .home-motion :is(.btn-primary, .btn-outline):hover {
       translate: 0 -2px;

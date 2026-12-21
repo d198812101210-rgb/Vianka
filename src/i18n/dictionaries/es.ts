@@ -98,6 +98,7 @@ const es: Dictionary = {
       coast: "Un niño con protectores auditivos se ríe con su mamá junto al mar.",
       hospitality: "Una recepcionista ofrece protectores auditivos a un huésped al llegar al hotel.",
       responders: "Dos paramédicos practican el uso de un tablero de comunicación con pictogramas junto a una ambulancia.",
+      aircraft: "Un avión de pasajeros sobrevuela una costa soleada de aguas turquesas.",
     },
   },
   plans: {

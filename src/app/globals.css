@@ -137,6 +137,9 @@
     .hero-photo img.hero-responders {
       object-position: 70% 74%;
     }
+    .hero-photo img.hero-aircraft {
+      object-position: 49% 45%;
+    }
   }
   .hero-photo::after {
     content: "";
@@ -376,6 +379,9 @@
     }
     .hero-photo img {
       object-position: 90% 36%;
+    }
+    .hero-photo img.hero-aircraft {
+      object-position: right center;
     }
     .hero-controls {
       left: 1rem;
