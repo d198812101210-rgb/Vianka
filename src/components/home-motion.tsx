@@ -4,6 +4,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import "./home-motion.css";
 import "./section-motion.css";
 
+const revealPauseMs = 120;
+const bottomInset = () => Math.min(240, Math.round(window.innerHeight * 0.23));
+
 export function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -13,36 +16,69 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     if (!page || reduced.matches || !window.IntersectionObserver) return;
 
     const items = page.querySelectorAll<HTMLElement>("[data-reveal]");
-    const observer = new IntersectionObserver((entries) => {
+    const pending = new Map<HTMLElement, number>();
+    let inset = bottomInset();
+    let observer = createObserver();
+
+    function createObserver() {
+      // Use viewport height for the trigger, regardless of the height of each card or title.
+      return new IntersectionObserver(onIntersection, { rootMargin: `0px 0px -${inset}px 0px` });
+    }
+
+    function onIntersection(entries: IntersectionObserverEntry[]) {
       // Only stagger siblings that become visible together, including after an anchor jump.
       const counts = new Map<Element, number>();
       for (const entry of entries) {
         const item = entry.target as HTMLElement;
-        if (!entry.isIntersecting || !item.parentElement) continue;
-        const top = entry.boundingClientRect.top;
-        if (entry.intersectionRatio < 0.18 && top > window.innerHeight / 2) continue;
-        observer.unobserve(item);
-        if (top < 0 || item.matches(":focus-within")) {
+        if (item.dataset.motion !== "waiting" || !item.parentElement) continue;
+        if (!entry.isIntersecting) {
+          cancelPause(item);
+          continue;
+        }
+        if (entry.boundingClientRect.top < 0 || item.matches(":focus-within")) {
           finish(item);
           continue;
         }
 
         const index = counts.get(item.parentElement) ?? 0;
         counts.set(item.parentElement, index + 1);
-        item.style.setProperty("--delay", Math.min(index, 3) * 115 + "ms");
-        item.dataset.motion = "enter";
+        const timer = window.setTimeout(() => {
+          pending.delete(item);
+          observer.unobserve(item);
+          item.style.setProperty("--delay", Math.min(index, 3) * 115 + "ms");
+          item.dataset.motion = "enter";
+        }, revealPauseMs);
+        pending.set(item, timer);
       }
-    }, { threshold: [0, 0.18] });
+    }
 
     // Keep the server-rendered page visible, including on restored scroll positions.
     for (const item of items) {
       const top = item.getBoundingClientRect().top;
-      if (top < window.innerHeight * 0.75 || item.matches(":focus-within")) continue;
-      if (top >= window.innerHeight) item.dataset.motion = "waiting";
+      if (top < window.innerHeight - inset || item.matches(":focus-within")) continue;
+      item.dataset.motion = "waiting";
       observer.observe(item);
     }
 
+    function resize() {
+      const next = bottomInset();
+      if (next === inset) return;
+      inset = next;
+      observer.disconnect();
+      observer = createObserver();
+      for (const item of items) {
+        if (item.dataset.motion === "waiting") {
+          cancelPause(item);
+          observer.observe(item);
+        }
+      }
+    }
+    function cancelPause(item: HTMLElement) {
+      window.clearTimeout(pending.get(item));
+      pending.delete(item);
+    }
     function finish(item: HTMLElement) {
+      cancelPause(item);
       observer.unobserve(item);
       delete item.dataset.motion;
       item.style.removeProperty("--delay");
@@ -55,10 +91,12 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     function stop() {
       observer.disconnect();
       items.forEach(finish);
+      window.removeEventListener("resize", resize);
       page?.removeEventListener("focusin", onFocus);
       reduced.removeEventListener("change", stop);
     }
     page.addEventListener("focusin", onFocus);
+    window.addEventListener("resize", resize);
     reduced.addEventListener("change", stop);
     return stop;
   }, []);
