@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
-const photos = ["coast", "hospitality", "responders", "aircraft"] as const;
+const photos = ["aircraft", "hospitality", "responders", "coast"] as const;
 const intervalMs = 3000;
 
 export function HeroSlideshow({ labels }: { labels: Dictionary["home"]["slideshow"] }) {
