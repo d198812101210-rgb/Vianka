@@ -92,12 +92,12 @@ const es: Dictionary = {
     accent: "de viajar.",
     explore: "Programas",
     slideshow: {
-      label: "Fotos de viajes",
+      label: "A quiénes apoyamos",
       pause: "Pausar presentación",
       play: "Reproducir presentación",
       coast: "Un niño con protectores auditivos se ríe con su mamá junto al mar.",
-      train: "Una niña con protectores auditivos y su papá disfrutan de un viaje en tren junto a un lago.",
-      aquarium: "Un niño con protectores auditivos y su mamá observan una tortuga marina en un acuario.",
+      hospitality: "Una recepcionista ofrece protectores auditivos a un huésped al llegar al hotel.",
+      responders: "Dos paramédicos practican el uso de un tablero de comunicación con pictogramas junto a una ambulancia.",
     },
   },
   plans: {

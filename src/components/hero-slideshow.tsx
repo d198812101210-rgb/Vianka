@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
-const photos = ["coast", "train", "aquarium"] as const;
+const photos = ["coast", "hospitality", "responders"] as const;
 const intervalMs = 3000;
 
 export function HeroSlideshow({ labels }: { labels: Dictionary["home"]["slideshow"] }) {
@@ -48,7 +48,7 @@ export function HeroSlideshow({ labels }: { labels: Dictionary["home"]["slidesho
 
   return (
     <>
-      <div className="hero-photo" data-scene={photos[active]} ref={frame}>
+      <div className="hero-photo" ref={frame}>
         {photos.map((photo, index) => (
           <Image
             key={photo}

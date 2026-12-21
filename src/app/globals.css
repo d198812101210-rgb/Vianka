@@ -131,15 +131,11 @@
     transition: opacity 750ms ease-in-out;
   }
   @media (min-width: 768px) {
-    .hero-photo img.hero-aquarium {
-      object-position: 63% 14%;
+    .hero-photo img.hero-hospitality {
+      object-position: 78% 39%;
     }
-    /* Leave the sea turtle clear of the decorative flight path. */
-    .hero .flight {
-      transition: opacity 500ms ease;
-    }
-    .hero-photo[data-scene="aquarium"] ~ .container-page .flight {
-      opacity: 0;
+    .hero-photo img.hero-responders {
+      object-position: 70% 74%;
     }
   }
   .hero-photo::after {
@@ -323,6 +319,12 @@
       top: 5%;
     }
   }
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .hero-controls {
+      right: 44%;
+      bottom: 2.5rem;
+    }
+  }
   @media (min-width: 768px) and (max-width: 980px) {
     .hero-lead {
       max-width: 76%;
@@ -375,6 +377,10 @@
     .hero-photo img {
       object-position: 90% 36%;
     }
+    .hero-controls {
+      left: 1rem;
+      right: auto;
+    }
     .hero-photo::after {
       background: linear-gradient(#fcf8ee 0%, #fcf8eea3 10%, transparent 31%);
     }
@@ -394,6 +400,13 @@
     }
   }
   @media (max-width: 480px) {
+    .hero-controls button {
+      width: 1.65rem;
+    }
+    .hero-photo img.hero-hospitality,
+    .hero-photo img.hero-responders {
+      object-position: 80% 36%;
+    }
     .hero .btn-outline,
     .hero .btn-primary {
       font-size: 0.85rem;

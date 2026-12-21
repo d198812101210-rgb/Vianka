@@ -90,12 +90,12 @@ const en = {
     accent: "to travel.",
     explore: "Our programs",
     slideshow: {
-      label: "Travel photos",
+      label: "Who we serve",
       pause: "Pause slideshow",
       play: "Play slideshow",
       coast: "A child wearing ear defenders laughs with his mother by the sea.",
-      train: "A girl wearing ear defenders and her father enjoy a lakeside train ride.",
-      aquarium: "A boy wearing ear defenders and his mother watch a sea turtle at an aquarium.",
+      hospitality: "A hotel receptionist offers ear defenders to a guest at check-in.",
+      responders: "Two paramedics practice using a picture communication board beside an ambulance.",
     },
   },
   plans: {
