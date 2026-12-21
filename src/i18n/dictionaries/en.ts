@@ -89,7 +89,14 @@ const en = {
     journalAll: "Visit the journal",
     accent: "to travel.",
     explore: "Our programs",
-    photoAlt: "A child wearing ear defenders laughs with his mother by the sea.",
+    slideshow: {
+      label: "Travel photos",
+      pause: "Pause slideshow",
+      play: "Play slideshow",
+      coast: "A child wearing ear defenders laughs with his mother by the sea.",
+      train: "A girl wearing ear defenders and her father enjoy a lakeside train ride.",
+      aquarium: "A boy wearing ear defenders and his mother watch a sea turtle at an aquarium.",
+    },
   },
   plans: {
     label: "Certification plans",

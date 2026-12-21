@@ -91,7 +91,14 @@ const es: Dictionary = {
     journalAll: "Visita el blog",
     accent: "de viajar.",
     explore: "Programas",
-    photoAlt: "Un niño con protectores auditivos se ríe con su mamá junto al mar.",
+    slideshow: {
+      label: "Fotos de viajes",
+      pause: "Pausar presentación",
+      play: "Reproducir presentación",
+      coast: "Un niño con protectores auditivos se ríe con su mamá junto al mar.",
+      train: "Una niña con protectores auditivos y su papá disfrutan de un viaje en tren junto a un lago.",
+      aquarium: "Un niño con protectores auditivos y su mamá observan una tortuga marina en un acuario.",
+    },
   },
   plans: {
     label: "Planes de certificación",

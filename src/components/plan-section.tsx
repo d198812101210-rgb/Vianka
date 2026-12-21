@@ -12,7 +12,7 @@ export async function PlanSection() {
   return (
     <section id="plans" className="bg-paper-deep py-16 sm:py-20" aria-labelledby="plan-title">
       <div className="container-page">
-        <div className="mx-auto max-w-3xl text-center">
+        <div data-reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">{t.label}</p>
           <h2 className="section-title" id="plan-title">
             {t.title}

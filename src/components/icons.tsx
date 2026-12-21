@@ -35,17 +35,26 @@ export function Icon({ name, size = 20 }: { name: keyof typeof paths; size?: num
 }
 
 export function FlightPath() {
+  const route = "M2 86C46 40 95 120 121 65C134 32 91 37 99 62C106 84 158 69 189 31";
   return (
     <svg aria-hidden="true" className="flight" viewBox="0 0 230 104" fill="none">
+      <defs>
+        <mask id="flight-trail" maskUnits="userSpaceOnUse" x="0" y="0" width="230" height="104">
+          <path className="flight-ink" d={route} stroke="white" strokeWidth="5" pathLength="1" />
+        </mask>
+      </defs>
       <path
-        d="M2 86C46 40 95 120 121 65C134 32 91 37 99 62C106 84 158 69 189 31"
+        d={route}
         stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeDasharray="5 6"
+        mask="url(#flight-trail)"
       />
-      <path d="M186 19 229 2l-15 43-10-15-9 8 2-13z" fill="currentColor" />
-      <path d="m197 25 27-19-20 24-9 8" stroke="#fcfaf4" strokeWidth="1.7" />
+      <g className="flight-plane" style={{ offsetPath: `path("${route}")` }}>
+        <path d="M186 19 229 2l-15 43-10-15-9 8 2-13z" fill="currentColor" />
+        <path d="m197 25 27-19-20 24-9 8" stroke="#fcfaf4" strokeWidth="1.7" />
+      </g>
     </svg>
   );
 }
